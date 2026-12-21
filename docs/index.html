@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run two recurrent Sudoku models in your browser. Inspect each pass, replay predictions, and compare the models on your own puzzle.">
+  <title>Sudoku-JEPA</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <h1><img src="mark.svg" width="30" height="30" alt="">Sudoku-JEPA</h1>
+      <nav aria-label="Project">
+        <a href="#method">Method</a>
+        <a href="https://github.com/bentrd/Sudoku-JEPA">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to run the models locally.</noscript>
+    <div class="workspace">
+      <section class="puzzle" aria-label="Sudoku grid">
+        <div class="row puzzle-head">
+          <select id="sample" aria-label="Sample puzzle" disabled><option>Loading puzzles…</option></select>
+          <button type="button" class="link" id="custom" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5l3 3m-12 9 3.8-.8 10-10a2.1 2.1 0 0 0-3-3l-10 10Z"/></svg>
+            Enter puzzle
+          </button>
+        </div>
+        <div id="board" role="group" aria-label="Sudoku. Row first, then column."></div>
+        <div class="legend" id="legend">
+          <span><b>3</b> Given</span><span><b>3</b> Prediction</span><span><b>3</b> Revised</span>
+        </div>
+        <div id="editor" hidden>
+          <label for="import">Paste 81 cells, using 0 or . for blanks</label>
+          <textarea id="import" autocomplete="off" spellcheck="false" rows="2" placeholder="Paste a grid or type directly in the cells"></textarea>
+          <div class="row">
+            <button type="button" id="clear" class="link">Clear grid</button>
+            <div class="actions">
+              <button type="button" id="cancel">Cancel</button>
+              <button type="button" id="use" class="primary">Use grid</button>
+            </div>
+          </div>
+        </div>
+        <div id="error" role="alert"></div>
+      </section>
+
+      <section class="controls" aria-label="Inference">
+        <div class="settings">
+          <fieldset>
+            <legend>Model</legend>
+            <div class="segmented">
+              <label><input type="radio" name="model" value="tiny">Tiny</label>
+              <label><input type="radio" name="model" value="base" checked>Base</label>
+            </div>
+          </fieldset>
+          <label for="seed">Seed
+            <select id="seed"><option>17</option><option>29</option><option>41</option><option>53</option><option>71</option></select>
+          </label>
+        </div>
+        <p id="spec" class="sub"></p>
+        <div class="row run-controls">
+          <button type="button" class="primary" id="run" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3l11 7-11 7Z"/></svg>
+            <span>Run model</span>
+          </button>
+          <select aria-label="Run and replay speed" id="speed">
+            <option value="2">2 passes/s</option>
+            <option value="12" selected>12 passes/s</option>
+            <option value="60">60 passes/s</option>
+            <option value="0">Full speed</option>
+          </select>
+        </div>
+        <div class="row stat">
+          <h2>Pass <span id="pass">0</span><span id="total"></span></h2>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div class="row measure">
+          <span>Hidden state change (RMS)</span><output id="rms" aria-label="RMS change" aria-live="off">—</output>
+        </div>
+        <div class="figure">
+          <canvas id="chart" aria-hidden="true"></canvas>
+          <span id="chart-hint">Run the model to record a trace.</span>
+        </div>
+        <input aria-label="Recorded pass" id="scrub" type="range" min="0" max="1" value="0" disabled>
+        <div class="row playback">
+          <button type="button" id="first" title="Initial grid" aria-label="Initial grid" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4v12m10-12-7 6 7 6Z"/></svg>
+          </button>
+          <button type="button" id="prev" title="Previous pass" aria-label="Previous pass" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+          </button>
+          <button type="button" id="play" disabled>Replay</button>
+          <button type="button" id="next" title="Next pass" aria-label="Next pass" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="last" title="Latest pass" aria-label="Latest pass" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4v12M5 4l7 6-7 6Z"/></svg>
+          </button>
+        </div>
+        <p class="sub" id="detail">Each pass predicts all blank cells together.</p>
+      </section>
+    </div>
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How to read a run</h2>
+      <div class="notes">
+        <p>Each pass updates the whole board in latent space. The digits show its current prediction. A shaded cell changed since the previous pass. The trace plots the root mean square change in hidden activations.</p>
+        <p>The model stops at an exact repeat of the full recurrent state, confirmed by one more update, or after 5,120 passes. A separate check verifies Sudoku rules and givens. It does not test uniqueness.</p>
+        <p>Inference runs locally in WebAssembly. Puzzles stay in this tab. The same weights can take different paths in the MLX reference implementation because floating-point operations differ.</p>
+        <p><a href="https://github.com/bentrd/Sudoku-JEPA/tree/main/benchmark">Evaluation protocol ↗</a>
+        <a href="https://github.com/bentrd/Sudoku-JEPA/releases/tag/v0.1.0">Download models ↗</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

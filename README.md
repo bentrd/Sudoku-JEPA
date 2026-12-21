@@ -1,5 +1,7 @@
 # Sudoku-JEPA
 
+[Run in the browser](https://bentrd.github.io/Sudoku-JEPA/) · [Download checkpoints](https://github.com/bentrd/Sudoku-JEPA/releases/tag/v0.1.0)
+
 A recurrent joint-embedding predictive architecture for 9 × 9 Sudoku. The model updates a continuous representation of the whole board. Each pass can revise any blank cell. No search routine, technique labels or digit classification loss are used.
 
 ## Results
@@ -17,7 +19,9 @@ Stored values include all float32 model weights, fitted memory, feedback paramet
 
 ## Inference
 
-On Apple silicon with Python 3.12, run from the repository root in a virtual environment.
+The [browser viewer](https://bentrd.github.io/Sudoku-JEPA/) runs a single model locally using WebAssembly SIMD. Choose a sample or enter a puzzle, then run at a selected rate or full speed. Pause, step or scrub through the recorded passes. Floating-point differences can change the trajectory and result relative to MLX.
+
+For MLX on Apple silicon with Python 3.12, run from the repository root in a virtual environment. Checkpoints live outside the Python package. Use `--checkpoints PATH` to point to a different checkpoint directory.
 
 ```sh
 python -m pip install .
@@ -38,5 +42,11 @@ The predictor uses continuous feedback and a memory fitted to training embedding
 The decoded grid is an observation of the state. Digits are never fed back as moves. A fixed point can still violate Sudoku constraints.
 
 [Model](sudoku_jepa/model.py) · [Stopping rule](sudoku_jepa/inference.py) · [Checkpoint checksums](checkpoints/SHA256SUMS)
+
+## Reproduction
+
+The [browser engine](engine/solver.c) uses the same float32 weights. To check the exports, run `python engine/export.py --check` with NumPy installed. Rebuild the module with `./engine/build.sh` and Emscripten 7.0.0. To serve the included build, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/).
+
+Run `node --test tests/*.test.mjs` for browser model and grid checks, and `python -m unittest discover -s tests` for MLX. The browser samples span five difficulty bands and were chosen for legible run lengths. See the [benchmark protocol](benchmark/README.md) for the full evaluation.
 
 This release contains inference code, checkpoints and evaluation data. Training code is outside its scope.

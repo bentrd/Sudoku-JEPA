@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --ink: oklch(25% .021 176);
+  --muted: oklch(44% .02 175);
+  --paper: oklch(98.8% .004 105);
+  --panel: oklch(99.9% .002 110);
+  --rule: oklch(84% .012 160);
+  --accent: oklch(41% .082 172);
+  --active: oklch(92.5% .035 167);
+  --revised: oklch(91% .092 80);
+  --error: oklch(46% .164 35);
+  font: 16px/1.5 "Public Sans", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+[hidden] { display: none !important }
+.wrap { width: min(94%, 986px); margin-inline: auto }
+header { border-bottom: 1px solid var(--rule) }
+.mast, .row, nav, h1, .actions, .legend, .legend span, button {
+  display: flex;
+  align-items: center;
+}
+.mast, .row { justify-content: space-between; gap: 12px }
+.mast { min-height: 84px }
+h1, h2 { font-family: "Source Serif", serif; letter-spacing: -.035em; font-weight: 590; line-height: 1.1 }
+h1 { font-size: 1.94rem; gap: 14px }
+h2 { font-size: 1.75rem }
+nav { gap: 28px }
+a { color: var(--accent); text-underline-offset: 4px }
+nav a { font-size: .94rem; color: var(--ink); text-decoration: none }
+nav a:hover, .link:hover { text-decoration: underline; text-underline-offset: 4px }
+button, select, textarea, input { font: inherit; color: inherit; margin: 0 }
+button, select, textarea {
+  border-radius: 6px;
+  background-color: var(--panel);
+  border: 1px solid var(--rule);
+  min-height: 44px;
+  font-size: .94rem;
+  font-weight: 500;
+  padding-inline: 14px;
+}
+select {
+  display: block;
+  appearance: none;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%23233532' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 13px center no-repeat;
+  padding-right: 36px;
+}
+button, select, input[type="range"], .segmented label { cursor: pointer; touch-action: manipulation }
+button { justify-content: center; gap: 8px; white-space: nowrap }
+button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+button:disabled, select:disabled, input:disabled { opacity: .46; cursor: default }
+button:not(:disabled):hover, select:not(:disabled):hover { border-color: var(--muted) }
+:focus-visible, .segmented label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 620 }
+button.primary:not(:disabled):hover { background: var(--ink) }
+button.link { background: transparent; border: 0; padding: 0; color: var(--accent) }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(324px, 1fr);
+  gap: clamp(32px, 7vw, 88px);
+  align-items: start;
+  padding-block: 44px 48px;
+}
+.puzzle-head { margin-bottom: 18px }
+#board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  aspect-ratio: 1;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  container-type: inline-size;
+}
+.cell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-inline-end: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  text-align: center;
+  font-size: 5.85cqw;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--ink);
+  caret-color: var(--accent);
+  appearance: none;
+  cursor: default;
+  user-select: none;
+}
+.cell:nth-child(3n) { border-inline-end: 2px solid var(--ink) }
+.cell:nth-child(9n) { border-inline-end: 0 }
+.cell:nth-child(n+19):nth-child(-n+27), .cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--ink) }
+.cell:nth-child(n+73) { border-bottom: 0 }
+.cell.predicted { color: var(--accent); font-weight: 380 }
+.cell.revised { background: var(--revised) }
+.cell:not(:read-only) { cursor: text; user-select: text }
+.cell:not(:read-only):focus { outline-offset: -3px; background: var(--active) }
+.cell.conflict { color: var(--error); background: oklch(94% .042 35) }
+.legend { justify-content: center; gap: 24px; padding-top: 16px; font-size: .85rem; color: var(--muted) }
+.legend span { gap: 5px }
+.legend b { width: 22px; text-align: center; color: var(--ink); font-size: 1rem }
+.legend span:nth-child(n+2) b { color: var(--accent); font-weight: 400 }
+.legend span:last-child b { background: var(--revised) }
+#editor { display: grid; margin-top: 12px; gap: 10px }
+#editor textarea { width: 100%; padding: 8px; font-size: 1rem; overflow-wrap: anywhere; resize: vertical }
+.actions { gap: 8px }
+#error:not(:empty) { margin-top: 12px; font-size: .94rem; color: var(--error) }
+.controls { min-width: 0 }
+.settings { display: grid; grid-template-columns: 1fr 100px; gap: 16px }
+fieldset, legend { padding: 0; margin: 0; border: none; min-width: 0 }
+legend, label { font-size: .875rem; font-weight: 560 }
+.segmented, #seed { width: 100%; margin-top: 8px }
+.segmented { display: flex; gap: 4px; background: color-mix(in oklch,var(--rule) 44%,var(--paper)); border-radius: 7px; padding: 3px }
+.segmented label { flex: 1; text-align: center; line-height: 38px; border-radius: 5px; font-size: .94rem; color: var(--muted) }
+.segmented label:has(:checked) { color: var(--accent); background: var(--panel); box-shadow: 0 1px 3px #162c251c }
+.segmented label:has(:disabled) { cursor: default; opacity: .55 }
+.segmented input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.sub, .measure { color: var(--muted); font-size: .875rem }
+#spec { margin-top: 10px }
+.run-controls { margin: 24px 0 32px }
+#run { flex: 1; font-size: 1rem }
+#run, #speed { min-height: 48px }
+#speed { width: 144px }
+.stat { border-top: 1px solid var(--rule); padding: 28px 0 24px; flex-wrap: wrap }
+#status { font-size: .89rem; color: var(--accent); font-weight: 600 }
+#status[data-warning] { color: var(--error) }
+#total { color: var(--muted); font-weight: 400; font-size: 1.25rem }
+output { color: var(--ink) }
+.figure { position: relative; margin-top: 12px; height: 114px }
+#chart { height: 100%; width: 100%; display: block }
+#chart-hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .85rem }
+#scrub { display: block; width: 100%; height: 32px; accent-color: var(--accent) }
+.playback { margin: 10px 0 16px; gap: 6px }
+.playback button { padding: 0; width: 46px; background: transparent }
+#play { flex: 1 }
+#method { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: 36px 0 64px; border-top: 1px solid var(--rule) }
+.notes { display: grid; gap: 14px; font-size: .96rem; line-height: 1.58 }
+.notes p:last-child { display: flex; flex-wrap: wrap; gap: 12px 24px }
+@media (max-width: 780px) {
+  .wrap { width: min(calc(100% - 32px), 510px) }
+  .mast { min-height: 64px }
+  h1 { font-size: 1.46rem; gap: 8px }
+  h1 img { width: 23px; height: 23px }
+  nav { gap: 12px }
+  nav a, .puzzle-head button { font-size: .86rem }
+  .workspace, #method { grid-template-columns: 1fr; gap: 20px; padding-block: 20px 32px }
+  .puzzle-head { margin-bottom: 12px }
+  .legend { padding-top: 12px; gap: 14px }
+  .run-controls { margin: 16px 0 }
+  .controls { display: flex; flex-direction: column }
+  .stat { padding: 12px 0 2px }
+  .measure { order: 1; margin-top: 16px }
+  .figure { order: 2 }
+  #detail { order: 3; margin-top: 12px }
+  .figure { height: 72px }
+  .playback { margin: 4px 0 0 }
+  .settings { grid-template-columns: 1fr 82px; gap: 10px }
+  .puzzle-head select { min-width: 0; max-width: 60% }
+  #speed { width: 136px }
+}
+@media (max-width: 375px) {
+  .puzzle-head button svg { display: none }
+  nav { gap: 8px }
+  nav a { font-size: .79rem }
+  h1 { font-size: 1.28rem }
+  .legend { gap: 6px; justify-content: space-between }
+  .legend span { gap: 2px }
+  #sample { padding-left: 8px; padding-right: 26px; font-size: .84rem; background-position: right 6px center }
+  #run { padding: 0 8px; font-size: .94rem }
+  #speed { width: 128px; padding-left: 8px }
+  .playback button { width: 42px }
+  .playback { gap: 4px }
+}
+@media (min-width: 781px) and (max-height: 760px) {
+  .workspace { padding-block: 26px 36px }
+  .mast { min-height: 68px }
+}
