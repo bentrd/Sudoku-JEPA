@@ -1,4 +1,5 @@
 import { conflicts, parseGrid, revisions, validSolution } from "./grid.mjs";
+import "./menu.js";
 
 const el = id => document.getElementById(id);
 const model = () => document.querySelector('input[name="model"]:checked').value;
@@ -161,7 +162,7 @@ function render() {
   let detail = "Each pass predicts all blank cells together.";
   if (cursor) {
     const changes = cursor === 1 ? "First prediction" : changed.length + (changed.length === 1 ? " revision" : " revisions");
-    detail = changes + " · " + conflicting + (conflicting === 1 ? " conflicting cell" : " conflicting cells");
+    detail = changes + " · " + conflicting + (conflicting === 1 ? " conflicting prediction" : " conflicting predictions");
   }
   if (cursor === end() && !job && result === "Solved") detail = "Exact state repeat. The grid satisfies all Sudoku rules and givens.";
   if (cursor === end() && result === "Invalid grid") detail = "The state repeated, but the grid violates Sudoku rules.";
@@ -366,7 +367,7 @@ function edit(enable) {
   sample.disabled = enable || !hasSamples;
   el("error").textContent = "";
   if (enable) {
-    if (sample.value === "custom") draft.set(givens);
+    if (sample.dataset.id === "custom") draft.set(givens);
     el("use").disabled = !draft.some(Boolean);
   }
   render();
@@ -386,39 +387,48 @@ el("clear").onclick = () => {
 el("cancel").onclick = () => edit(false);
 el("use").onclick = () => {
   if (el("use").disabled) return;
-  givens = draft.slice();
-  let option = sample.querySelector('[value="custom"]');
-  if (!option) {
-    option = new Option("", "custom");
-    sample.add(option);
-  }
-  option.textContent = "Custom · " + givens.filter(Boolean).length + " clues";
-  option.dataset.grid = givens.join("");
-  sample.value = "custom";
+  const custom = makeOption("custom", "Custom", draft.join(""));
+  el("puzzle-list").querySelector('[data-id="custom"]')?.remove();
+  el("puzzle-list").append(custom);
   edit(false);
-  reset();
+  selectPuzzle(custom);
   el("run").focus({preventScroll: true});
 };
 
-sample.onchange = () => {
-  givens = parseGrid(sample.selectedOptions[0].dataset.grid);
+function selectPuzzle(item) {
+  givens = parseGrid(item.dataset.grid);
+  sample.dataset.id = item.dataset.id;
+  sample.textContent = item.textContent;
+  sample.setAttribute("aria-label", "Puzzle: " + item.textContent);
+  for (const option of el("puzzle-list").children) {
+    option.setAttribute("aria-checked", String(option === item));
+  }
   reset();
-};
+}
+
+function makeOption(id, label, grid) {
+  const option = document.createElement("button");
+  option.type = "button";
+  option.setAttribute("role", "menuitemradio");
+  option.dataset.id = id;
+  option.dataset.grid = grid;
+  const n = parseGrid(grid).filter(Boolean).length;
+  const count = document.createElement("span");
+  count.textContent = " · " + n + (n === 1 ? " clue" : " clues");
+  option.append(label, count);
+  option.onclick = () => selectPuzzle(option);
+  return option;
+}
+
 reset();
 fetch("samples.json").then(response => response.json()).then(samples => {
-  sample.replaceChildren();
-  for (const entry of samples) {
-    const n = parseGrid(entry.grid).filter(Boolean).length;
-    const option = new Option(entry.label + " · " + n + " clues", entry.id);
-    option.dataset.grid = entry.grid;
-    sample.add(option);
-  }
-  sample.value = "8521";
+  const items = samples.map(p => makeOption(p.id, p.label, p.grid));
+  el("puzzle-list").replaceChildren(...items);
   hasSamples = true;
   sample.disabled = false;
-  sample.onchange();
+  selectPuzzle(items.find(item => item.dataset.id === "8521") || items[0]);
 }).catch(() => {
-  sample.replaceChildren();
+  sample.textContent = "Custom grid";
   hasSamples = false;
   sample.disabled = true;
   el("error").textContent = "The samples failed to load. Enter a puzzle or reload the page.";

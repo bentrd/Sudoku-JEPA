@@ -4,29 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#111516">
+  <meta name="theme-color" content="#171715">
   <meta name="description" content="Run two recurrent Sudoku models in your browser. Inspect each pass, replay predictions, and compare the models on your own puzzle.">
   <title>Sudoku-JEPA</title>
-  <link rel="icon" href="mark.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="icon" href="mark.svg?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <header>
     <div class="wrap mast">
-      <h1><img src="mark.svg?v=2" width="30" height="30" alt="">Sudoku-JEPA</h1>
+      <h1>Sudoku-JEPA</h1>
       <nav aria-label="Project">
-        <a href="#method">Method</a>
-        <a href="https://github.com/bentrd/Sudoku-JEPA">GitHub <span aria-hidden="true">↗</span></a>
+        <div class="dropdown">
+          <button type="button" class="trigger" id="research" aria-expanded="false" aria-haspopup="menu" aria-controls="research-list">Research</button>
+          <div class="menu" id="research-list" role="menu" aria-labelledby="research" hidden>
+            <a role="menuitem" href="#method">Reading the trace</a>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA#method">Architecture ↗</a>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA/tree/main/benchmark">Evaluation ↗</a>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA/blob/main/benchmark/results.csv">Per-puzzle results ↗</a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button type="button" class="trigger" id="models" aria-expanded="false" aria-haspopup="menu" aria-controls="model-list">Models</button>
+          <div class="menu" id="model-list" role="menu" aria-labelledby="models" hidden>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA/releases/download/v0.1.0/sudoku-jepa-tiny.zip">Download Tiny <span>↓</span></a>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA/releases/download/v0.1.0/sudoku-jepa-base.zip">Download Base <span>↓</span></a>
+            <a role="menuitem" href="https://github.com/bentrd/Sudoku-JEPA/releases/tag/v0.1.0">Release notes ↗</a>
+          </div>
+        </div>
+        <a href="https://github.com/bentrd/Sudoku-JEPA" class="source">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
   <main class="wrap">
+    <p class="lead"><strong>A recurrent Sudoku solver.</strong> Follow the model’s predictions, one pass at a time.</p>
     <noscript>Enable JavaScript to run the models locally.</noscript>
     <div class="workspace">
       <section class="puzzle" aria-label="Sudoku grid">
         <div class="row puzzle-head">
-          <select id="sample" aria-label="Sample puzzle" disabled><option>Loading puzzles…</option></select>
+          <div class="dropdown">
+            <button type="button" class="trigger" id="sample" aria-haspopup="menu" aria-controls="puzzle-list" aria-expanded="false" disabled>Loading puzzles…</button>
+            <div class="menu" id="puzzle-list" role="menu" aria-label="Sample puzzles" hidden></div>
+          </div>
           <button type="button" class="link" id="custom" disabled>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5l3 3m-12 9 3.8-.8 10-10a2.1 2.1 0 0 0-3-3l-10 10Z"/></svg>
             Enter puzzle
@@ -106,14 +126,15 @@
         <p class="sub" id="detail">Each pass predicts all blank cells together.</p>
       </section>
     </div>
-    <section id="method" aria-labelledby="method-title">
+    <section id="method" aria-labelledby="method-title" tabindex="-1">
       <h2 id="method-title">How to read a run</h2>
       <div class="notes">
         <p>Each pass predicts all blank cells together. Red marks a digit repeated in its row, column or box. Green means no current conflict. A green digit can still be wrong. Givens stay fixed.</p>
         <p>A small dot marks a prediction that changed since the previous pass. The trace shows the root mean square change in hidden activations.</p>
         <p>The model stops at an exact repeat of the full recurrent state, confirmed by one more update, or after 5,120 passes. A separate check verifies Sudoku rules and givens. It does not test uniqueness.</p>
         <p>Inference runs locally in WebAssembly. Puzzles stay in this tab. The same weights can take different paths in the MLX reference implementation because floating-point operations differ.</p>
-        <p><a href="https://github.com/bentrd/Sudoku-JEPA/tree/main/benchmark">Evaluation protocol ↗</a>
+        <p><a href="https://github.com/bentrd/Sudoku-JEPA">GitHub ↗</a>
+        <a href="https://github.com/bentrd/Sudoku-JEPA/tree/main/benchmark">Evaluation protocol ↗</a>
         <a href="https://github.com/bentrd/Sudoku-JEPA/releases/tag/v0.1.0">Download models ↗</a></p>
       </div>
     </section>

@@ -12,17 +12,17 @@
 }
 :root {
   color-scheme: dark;
-  --ink: oklch(94% .005 160);
-  --muted: oklch(74% .012 170);
-  --paper: oklch(18.9% .006 196);
-  --panel: oklch(22.8% .008 196);
-  --rule: oklch(35% .012 185);
-  --divider: oklch(61% .012 185);
-  --accent: oklch(81% .091 162);
-  --active: oklch(33% .04 165);
-  --correct-bg: oklch(28% .036 162);
-  --correct: oklch(87% .062 161);
-  --conflict-bg: oklch(30% .052 20);
+  --ink: oklch(96% .008 96);
+  --muted: oklch(75% .011 90);
+  --paper: oklch(19.8% .004 106);
+  --panel: oklch(23.5% .005 96);
+  --rule: oklch(33% .007 96);
+  --divider: oklch(60% .01 96);
+  --accent: oklch(95% .008 96);
+  --active: oklch(35.5% .009 96);
+  --correct-bg: oklch(28% .028 151);
+  --correct: oklch(87% .053 151);
+  --conflict-bg: oklch(29% .044 22);
   --error: oklch(83% .079 23);
   font: 16px/1.5 "Public Sans", sans-serif;
   color: var(--ink);
@@ -32,21 +32,21 @@
 * { box-sizing: border-box }
 body, h1, h2, p { margin: 0 }
 [hidden] { display: none !important }
-.wrap { width: min(94%, 986px); margin-inline: auto }
-header { border-bottom: 1px solid var(--rule) }
+.wrap { width: min(90%, 994px); margin-inline: auto }
 .mast, .row, nav, h1, .actions, .legend, .legend span, button {
   display: flex;
   align-items: center;
 }
 .mast, .row { justify-content: space-between; gap: 12px }
 .mast { min-height: 84px }
-h1, h2 { font-family: "Source Serif", serif; letter-spacing: -.035em; font-weight: 590; line-height: 1.1 }
-h1 { font-size: 1.94rem; gap: 14px }
-h2 { font-size: 1.75rem }
-nav { gap: 28px }
+h1 { font-size: 1.55rem; font-weight: 780; letter-spacing: -.045em; text-transform: uppercase; line-height: 1 }
+h2 { font-size: 1.65rem; line-height: 1.12; font-weight: 640; letter-spacing: -.038em }
+.lead { font: 430 2.25rem/1.16 "Source Serif", serif; letter-spacing: -.04em; max-width: 46ch; text-wrap: balance; margin: 20px 0 0 }
+.lead strong { font: 660 .94em/1.1 "Public Sans", sans-serif; letter-spacing: -.045em }
+nav { gap: 8px }
 a { color: var(--accent); text-underline-offset: 4px }
 nav a { font-size: .94rem; color: var(--ink); text-decoration: none }
-nav a:hover, .link:hover { text-decoration: underline; text-underline-offset: 4px }
+.link:hover { text-decoration: underline; text-underline-offset: 4px }
 button, select, textarea, input { font: inherit; color: inherit; margin: 0 }
 button, select, textarea {
   border-radius: 6px;
@@ -70,14 +70,85 @@ button:disabled, select:disabled, input:disabled { opacity: .46; cursor: default
 button:not(:disabled):hover, select:not(:disabled):hover { border-color: var(--muted) }
 :focus-visible, .segmented label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); font-weight: 620 }
-button.primary:not(:disabled):hover { background: var(--ink) }
+button.primary:not(:disabled):hover { background: oklch(87% .01 96) }
 button.link { background: transparent; border: 0; padding: 0; color: var(--accent) }
+.dropdown { position: relative }
+.trigger, .source {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: .865rem;
+  line-height: 1.3;
+  font-weight: 415;
+  background-color: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  min-height: 32px;
+  padding: 5px 15px;
+  transition: background-color .15s, color .15s;
+}
+.trigger::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .18s ease-out;
+}
+.trigger:hover, .source:hover { background-color: var(--rule) }
+.trigger[aria-expanded=true] { background-color: var(--ink); color: var(--paper) }
+.trigger[aria-expanded=true]::after { transform: translateY(1px) rotate(225deg) }
+.menu {
+  position: absolute;
+  z-index: 4;
+  inset: calc(100% + 7px) -5px auto auto;
+  display: grid;
+  background-color: oklch(25.5% .005 96);
+  border: 1px solid oklch(37% .008 96);
+  border-radius: 16px;
+  padding: 9px;
+  width: max-content;
+  min-width: 200px;
+  max-height: min(58dvh, 435px);
+  overflow: auto;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 18%);
+}
+.menu :is(a,button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  gap: 0;
+  font-size: .9rem;
+  font-weight: 410;
+  line-height: 1.4;
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 7px 14px;
+  min-height: 34px;
+}
+.menu :is(a,button):is(:hover,:focus-visible) { background-color: var(--active) }
+.menu :focus-visible { outline-width: 1px; outline-offset: -1px }
+#sample { font-size: .9375rem; min-height: 38px; gap: 16px }
+#puzzle-list { left: -4px; right: auto; grid-template-columns: repeat(2, 1fr); column-gap: 4px }
+#puzzle-list button { justify-content: start; padding-inline: 12px }
+#puzzle-list span { white-space: pre; color: var(--muted); font-size: .79rem }
+#puzzle-list button[aria-checked=true] { background-color: var(--rule) }
+#puzzle-list button::after { content: ""; margin-left: auto; width: 8px; height: 4px }
+#puzzle-list button[aria-checked=true]::after { border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(1px, -1px) }
+#puzzle-list { width: min(422px, calc(100vw - 24px)) }
+@media (prefers-reduced-motion: no-preference) {
+  .menu { animation: arrive .16s ease-out }
+  @keyframes arrive { from { opacity: 0; transform: translateY(-3px) } }
+}
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(324px, 1fr);
   gap: clamp(32px, 7vw, 88px);
   align-items: start;
-  padding-block: 44px 48px;
+  padding-block: 36px 52px;
 }
 .puzzle-head { margin-bottom: 18px }
 #board {
@@ -162,9 +233,11 @@ output { color: var(--ink) }
 @media (max-width: 780px) {
   .wrap { width: min(calc(100% - 32px), 510px) }
   .mast { min-height: 64px }
-  h1 { font-size: 1.46rem; gap: 8px }
-  h1 img { width: 23px; height: 23px }
-  nav { gap: 12px }
+  h1 { font-size: 1.24rem }
+  .lead { font-size: 1.58rem; margin-top: 6px; text-wrap: pretty }
+  nav { gap: 5px }
+  .source { display: none }
+  nav .trigger { font-size: .805rem; padding: 6px 10px; gap: 7px }
   nav a, .puzzle-head button { font-size: .86rem }
   .workspace, #method { grid-template-columns: 1fr; gap: 20px; padding-block: 20px 32px }
   .puzzle-head { margin-bottom: 12px }
@@ -178,23 +251,34 @@ output { color: var(--ink) }
   .figure { height: 72px }
   .playback { margin: 4px 0 0 }
   .settings { grid-template-columns: 1fr 82px; gap: 10px }
-  .puzzle-head select { min-width: 0; max-width: 60% }
   #speed { width: 136px }
+}
+@media (max-width: 470px) {
+  #puzzle-list button { font-size: .8rem; padding-inline: 7px }
+  #puzzle-list span { display: none }
+  #puzzle-list { width: min(306px, calc(100vw - 24px)) }
+  .menu :is(a,button) { min-height: 42px }
 }
 @media (max-width: 375px) {
   .puzzle-head button svg { display: none }
-  nav { gap: 8px }
-  nav a { font-size: .79rem }
-  h1 { font-size: 1.28rem }
+  h1 { font-size: 1.05rem }
+  nav .trigger { padding-inline: 8px; font-size: .75rem }
+  .lead { font-size: 1.36rem }
   .legend { gap: 6px; justify-content: space-between }
   .legend span { gap: 2px }
-  #sample { padding-left: 8px; padding-right: 26px; font-size: .84rem; background-position: right 6px center }
+  #sample { padding-inline: 10px; gap: 10px; font-size: .84rem }
   #run { padding: 0 8px; font-size: .94rem }
   #speed { width: 128px; padding-left: 8px }
   .playback button { width: 42px }
   .playback { gap: 4px }
 }
 @media (min-width: 781px) and (max-height: 760px) {
-  .workspace { padding-block: 26px 36px }
-  .mast { min-height: 68px }
+  .workspace { padding-block: 20px 36px }
+  .mast { min-height: 64px }
+  .lead { font-size: 1.7rem; max-width: none; margin-top: 4px }
+  .puzzle-head { margin-bottom: 10px }
+  .wrap { max-width: 930px }
+  .figure { height: 86px }
+  .run-controls { margin: 16px 0 }
+  .stat { padding: 20px 0 }
 }
