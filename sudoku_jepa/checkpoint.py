@@ -7,6 +7,8 @@ from pathlib import Path
 import numpy as np
 
 SEEDS = (17, 29, 41, 53, 71)
+WIDTHS = {"tiny": 16, "base": 48, "large": 192}
+DEFAULT_SEEDS = {"tiny": 17, "base": 17, "large": 71}
 BASE_FILES = (
     "student.json",
     "student.safetensors",
@@ -41,26 +43,48 @@ def _check_files(root, folder, files):
             raise ValueError(f"Checkpoint checksum mismatch: {path}")
 
 
-def load(model="base", seed=17, *, root="checkpoints"):
-    """Load one release from root/{tiny,base}/SEED. Run inside guarded()."""
-    if model not in ("tiny", "base") or seed not in SEEDS:
+def load(model="base", seed=None, *, root="checkpoints"):
+    """Load one checkpoint inside guarded(). Seed defaults to 71 for Large, 17 otherwise."""
+    if seed is None:
+        seed = DEFAULT_SEEDS.get(model)
+    if model not in WIDTHS or seed not in SEEDS:
         raise ValueError("Unknown model or seed")
     root = Path(root)
     folder = root / model / str(seed)
-    _check_files(root, folder, ("model.npz",) if model == "tiny" else BASE_FILES)
+    _check_files(root, folder, BASE_FILES if model == "base" else ("model.npz",))
 
     import mlx.core as mx
     from mlx.utils import tree_flatten
 
     from .model import Core, Predictor
 
-    core = Core(width=16 if model == "tiny" else 48)
-    if model == "tiny":
+    width = WIDTHS[model]
+    core = Core(width)
+    if model != "base":
         with np.load(folder / "model.npz", allow_pickle=False) as archive:
             data = dict(archive)
-        core.load_weights(
-            [(k, mx.array(data.pop(k))) for k, _ in tree_flatten(core.parameters())]
-        )
+        weights = tree_flatten(core.parameters())
+        shapes = {
+            **{name: param.shape for name, param in weights},
+            "keys": (9, 9 * width),
+            "values": (9, 9 * width),
+            "spatial": (6,),
+            "feedback": (8,),
+            "kernel": (3,),
+            ("motion" if model == "large" else "modulation"): (3,),
+        }
+        if (
+            data.keys() != shapes.keys()
+            or any(
+                v.shape != shapes[k]
+                or v.dtype != np.float32
+                or not np.isfinite(v).all()
+                for k, v in data.items()
+            )
+            or not (data["kernel"] > 0).all()
+        ):
+            raise ValueError(f"Incorrect {model} checkpoint")
+        core.load_weights([(k, mx.array(data.pop(k))) for k, _ in weights])
         data["residual"] = data.pop("spatial")[_relations()]
     else:
         student = json.loads((folder / "student.json").read_text())

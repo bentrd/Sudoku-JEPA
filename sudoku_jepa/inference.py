@@ -4,6 +4,7 @@ import numpy as np
 
 BATCH = 16
 LIMIT = 5120
+MAX_LIMIT = 131072
 
 
 def _identical(x, y):
@@ -35,6 +36,7 @@ def _batch(model, grids, limit, trace):
     n = len(grids)
     x = mx.array(grids[np.resize(np.arange(n), BATCH)], mx.int32)
     h, context, state = model.start(x)
+    mx.eval(h, context, state)
     steps = np.zeros(n, np.int32)
     frames = []
     for offset in range(0, limit + 1, 32):
@@ -50,8 +52,9 @@ def _batch(model, grids, limit, trace):
             if step <= limit:
                 terminal = h_next
             h, state = h_next, state_next
-            if j % 4 == 3:
-                mx.eval(h, state, hits[-4:], finite)
+            # Bound the lazy compute graph, including for the 192-channel model.
+            if j % 2:
+                mx.eval(h, state, hits[-2:], finite)
 
         repeat = np.asarray(mx.stack(hits, axis=1))[:n]
         if not finite.item():
@@ -88,9 +91,9 @@ def solve(model, grids, *, limit=LIMIT, trace=0):
         and grids.min() >= 0
         and grids.max() <= 9
         and isinstance(limit, int)
-        and 1 <= limit <= LIMIT
+        and 1 <= limit <= MAX_LIMIT
         and isinstance(trace, int)
-        and 0 <= trace <= limit
+        and 0 <= trace <= min(limit, LIMIT)
     ):
         raise ValueError("Invalid grids, limit or trace length")
 

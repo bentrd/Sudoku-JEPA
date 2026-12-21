@@ -131,14 +131,38 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
 }
 .menu :is(a,button):is(:hover,:focus-visible) { background-color: var(--active) }
 .menu :focus-visible { outline-width: 1px; outline-offset: -1px }
-#sample { font-size: .9375rem; min-height: 38px; gap: 16px }
-#puzzle-list { left: -4px; right: auto; grid-template-columns: repeat(2, 1fr); column-gap: 4px }
-#puzzle-list button { justify-content: start; padding-inline: 12px }
-#puzzle-list span { white-space: pre; color: var(--muted); font-size: .79rem }
-#puzzle-list button[aria-checked=true] { background-color: var(--rule) }
-#puzzle-list button::after { content: ""; margin-left: auto; width: 8px; height: 4px }
-#puzzle-list button[aria-checked=true]::after { border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(1px, -1px) }
-#puzzle-list { width: min(422px, calc(100vw - 24px)) }
+#sample { font-size: .9375rem; min-height: 38px; gap: 9px }
+#sample span { opacity: .8; font-size: .85rem }
+#sample::after { margin-left: 4px }
+#puzzle-list { left: 0; right: auto; width: min(430px, 100%); padding: 10px }
+#puzzle-list [role=tablist], #puzzle-list [role=tabpanel] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 6px;
+}
+#puzzle-list [role=tablist] { margin-bottom: 8px; border-bottom: 1px solid var(--rule) }
+#puzzle-list [role=tab] {
+  justify-content: center;
+  border-radius: 6px 6px 0 0;
+  color: var(--muted);
+  font-weight: 560;
+  min-height: 40px;
+}
+#puzzle-list [aria-selected=true] { color: var(--ink); box-shadow: inset 0 -2px var(--ink) }
+#puzzle-list [data-id] { min-height: 40px; padding-inline: 10px; justify-content: start; white-space: normal; text-align: left }
+#puzzle-list span { color: var(--muted); font-size: .78rem; margin-left: 6px; white-space: nowrap }
+#puzzle-list [aria-pressed=true] { background-color: var(--rule) }
+#puzzle-list [aria-pressed=true]::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 4px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+#puzzle-list [data-id=custom] { grid-column: 1 / -1 }
 @media (prefers-reduced-motion: no-preference) {
   .menu { animation: arrive .16s ease-out }
   @keyframes arrive { from { opacity: 0; transform: translateY(-3px) } }
@@ -150,7 +174,8 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
   align-items: start;
   padding-block: 36px 52px;
 }
-.puzzle-head { margin-bottom: 18px }
+.puzzle-head { position: relative; margin-bottom: 18px }
+.puzzle-head .dropdown { position: static }
 #board {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -199,7 +224,7 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
 #editor textarea { width: 100%; padding: 8px; font-size: 1rem; overflow-wrap: anywhere; resize: vertical }
 .actions { gap: 8px }
 #error:not(:empty) { margin-top: 12px; font-size: .94rem; color: var(--error) }
-.controls { min-width: 0 }
+.controls { min-width: 0; container-type: inline-size }
 .settings, label { font-size: .875rem; font-weight: 560 }
 #advanced {
   font-size: .83rem;
@@ -212,8 +237,8 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
   color: var(--muted);
 }
 #advanced:is(:hover, [aria-expanded=true]) { color: var(--ink) }
-#seed-settings { margin-top: 12px }
-#seed { width: 100px }
+#seed-settings { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+#seed-settings select { width: 100%; margin-top: 5px }
 .segmented { margin-top: 8px }
 .segmented { display: flex; gap: 4px; background: color-mix(in oklch,var(--rule) 44%,var(--paper)); border-radius: 7px; padding: 3px }
 .segmented label { flex: 1; text-align: center; line-height: 38px; border-radius: 5px; font-size: .94rem; color: var(--muted) }
@@ -221,7 +246,11 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
 .segmented label:has(:disabled) { cursor: default; opacity: .55 }
 .segmented input { position: absolute; opacity: 0; width: 1px; height: 1px }
 .sub, .measure { color: var(--muted); font-size: .875rem }
-#spec { margin-top: 10px }
+#spec { margin-top: 10px; text-wrap: balance }
+@container (max-width: 360px) {
+  #spec { font-size: .82rem }
+  #spec span { display: none }
+}
 .run-controls { margin: 24px 0 32px }
 #run { flex: 1; font-size: 1rem }
 #run, #speed { min-height: 48px }
@@ -263,10 +292,10 @@ output { color: var(--ink) }
   .playback { margin: 4px 0 0 }
   #speed { width: 136px }
 }
-@media (max-width: 470px) {
-  #puzzle-list button { font-size: .8rem; padding-inline: 7px }
-  #puzzle-list span { display: none }
-  #puzzle-list { width: min(306px, calc(100vw - 24px)) }
+@media (max-width: 470px), (min-width: 781px) and (max-width: 935px) {
+  #puzzle-list [data-id] { font-size: .84rem; padding-inline: 7px; min-height: 42px }
+  #puzzle-list span, #sample span { display: none }
+  #puzzle-list { padding: 7px }
   .menu :is(a,button) { min-height: 42px }
 }
 @media (max-width: 375px) {

@@ -76,6 +76,7 @@ class Predictor:
         kernel,
         *,
         modulation=None,
+        motion=None,
         templates=None,
     ):
         self.core = core
@@ -87,8 +88,11 @@ class Predictor:
         self.scale, self.power, self.sharpness = (
             mx.array(float(k), mx.float32) for k in kernel
         )
+        self.local_motion = motion is not None
+        if self.local_motion:
+            modulation = motion
         self.modulation = None if modulation is None else mx.array(modulation)
-        # Match each release's evaluation mode. Only Tiny used a compiled step.
+        # Match each release's evaluation mode. Tiny and Large use compiled steps.
         self.advance = (
             self._advance if modulation is None else mx.compile(self._advance)
         )
@@ -126,22 +130,6 @@ class Predictor:
         width = h.shape[-1]
         memory, previous, total = mx.split(state, [width, 2 * width], axis=-1)
 
-        # Accumulated movement controls the strength of the recurrent feedback.
-        change = mx.mean((h - previous) ** 2, axis=(1, 2, 3), keepdims=True)
-        total = total + rate * mx.log1p(1000 * change)
-        engage = mx.sigmoid(offset + total)
-        strength = 2 * mx.sigmoid(bias + slope * (mx.log(change + 1e-12) + 6))
-        signal = center(h)
-        memory = mx.tanh(engage * (a * signal + initial) + b * memory)
-        if self.modulation is None:
-            scale, power = extra
-        else:
-            frequency, amplitude, drive_amplitude, observed = extra
-            wave = engage * mx.sin(frequency * total)
-            drive = drive * (1 + drive_amplitude * wave)
-            strength = strength * (1 + amplitude * wave)
-        proposal = self.core.cell(h + drive + strength * (engage * d * signal + memory))
-
         # Recall a clean hidden representation when the projected cells agree
         # with the prototypes and their learned spatial correlations.
         z = self.embed(h)
@@ -150,14 +138,44 @@ class Predictor:
         local = ((z - clean) ** 2).sum(-1).max(-1)
         spatial = ((self.residual @ clean) ** 2).sum((1, 2))
         if self.modulation is None:
+            scale, power = extra
             error = ((local + spatial) * 0.5)[:, None, None, None]
             gain = mx.sigmoid(power * (mx.log(scale) - mx.log(error + 1e-8)))
         else:
+            frequency, amplitude, drive_amplitude, observed = extra
             drift = (((clean - observed) ** 2).sum(-1) * (observed**2).sum(-1)).max(-1)
             error = (local + spatial + drift) * 0.5
             gain = mx.sigmoid(self.power * (mx.log(self.scale) - mx.log(error + 1e-8)))[
                 :, None, None, None
             ]
+        # Large integrates each slot's movement and the shared recall error.
+        # The other predictors integrate only the whole-board change.
+        if self.local_motion:
+            variation = mx.mean((h - previous) ** 2, axis=-1, keepdims=True)
+            change = variation.mean((1, 2), keepdims=True)
+            total = total + rate * (
+                0.5 * mx.log1p(1000 * change)
+                + 0.5 * mx.log1p(1000 * variation)
+                + 0.25 * mx.log1p(error)[:, None, None, None]
+            )
+            activity = total.mean((1, 2), keepdims=True)
+        else:
+            change = mx.mean((h - previous) ** 2, axis=(1, 2, 3), keepdims=True)
+            total = total + rate * mx.log1p(1000 * change)
+            activity = total
+        engage = mx.sigmoid(offset + activity)
+        strength = 2 * mx.sigmoid(bias + slope * (mx.log(change + 1e-12) + 6))
+        signal = center(h)
+        memory = mx.tanh(engage * (a * signal + initial) + b * memory)
+        if self.modulation is not None:
+            wave = mx.sin(frequency * total)
+            if self.local_motion:
+                wave = 0.5 * mx.sin(frequency * activity) + 0.5 * wave
+            wave = engage * wave
+            drive = drive * (1 + drive_amplitude * wave)
+            strength = strength * (1 + amplitude * wave)
+        proposal = self.core.cell(h + drive + strength * (engage * d * signal + memory))
+
         keep = 1 - gain
         target = (attention @ self.values).reshape(h.shape)
         next_state = mx.concatenate([keep * memory, h, keep * total], axis=-1)

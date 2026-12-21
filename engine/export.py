@@ -9,12 +9,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = (17, 29, 41, 53, 71)
-COUNTS = {"tiny": 9684, "base": 79388}
+COUNTS = {"tiny": 9684, "base": 79388, "large": 994580}
 
 
 def layout(model):
     """Tensor order in the headerless, little-endian float32 files."""
-    w = 16 if model == "tiny" else 48
+    w = {"tiny": 16, "base": 48, "large": 192}[model]
     fields = {
         "encoder.stem.weight": (w, 2),
         "encoder.stem.bias": (w,),
@@ -31,6 +31,8 @@ def layout(model):
     fields.update(feedback=(8,), kernel=(3,), keys=(9, 9 * w), values=(9, 9 * w))
     if model == "tiny":
         fields.update(spatial=(6,), modulation=(3,))
+    elif model == "large":
+        fields.update(spatial=(6,), motion=(3,))
     else:
         fields.update(residual=(81, 81), templates=(9, 9 * w))
     return fields
@@ -58,7 +60,7 @@ def read_student(path):
 
 
 def load(folder, model, seed):
-    if model == "tiny":
+    if model in ("tiny", "large"):
         with np.load(folder / "model.npz", allow_pickle=False) as archive:
             return dict(archive)
 

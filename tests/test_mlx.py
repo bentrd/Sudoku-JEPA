@@ -1,4 +1,4 @@
-"""Reproduce a held-out puzzle with all ten checkpoints in separate processes."""
+"""Reproduce held-out puzzles with each checkpoint in a separate process."""
 
 import unittest
 from functools import partial
@@ -41,17 +41,34 @@ def _check_student(name, seed):
     )
 
 
+def _check_motion():
+    # Benchmark puzzle 2780 exercises local feedback beyond the first 32 passes.
+    puzzle = "004800000020034006091007000000000307600500010109670580200009005000000000930750641"
+    solution = "764895123825134976391267854582941367673528419149673582216489735457316298938752641"
+    model = load("large")
+    grid = list(map(int, puzzle))
+    result = solve(model, [grid], limit=131072)
+    np.testing.assert_array_equal(result["verified"], [True])
+    np.testing.assert_array_equal(result["answer"][0], list(map(int, solution)))
+
+
 class InferenceTests(unittest.TestCase):
     def test_checkpoints(self):
-        for name in ("tiny", "base"):
+        for name in ("tiny", "base", "large"):
             for seed in SEEDS:
                 with self.subTest(model=name, seed=seed):
                     guarded(partial(_check_student, name, seed))
+
+    def test_large_motion(self):
+        guarded(_check_motion)
 
     def test_invalid_input(self):
         for puzzle in ([0] * 80, [-1] * 81, [10] * 81):
             with self.assertRaises(ValueError):
                 solve(None, [puzzle])
+        for limit, trace in [(0, 0), (131073, 0), (1, 2), (131072, 5121)]:
+            with self.assertRaises(ValueError):
+                solve(None, [[0] * 81], limit=limit, trace=trace)
         for cell in (8, 72, 10):
             grid = [0] * 81
             grid[0] = grid[cell] = 9

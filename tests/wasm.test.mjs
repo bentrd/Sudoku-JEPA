@@ -7,8 +7,9 @@ const read = (file) => readFileSync(new URL("../" + file, import.meta.url));
 const manifest = JSON.parse(read("docs/models/manifest.json"));
 const samples = JSON.parse(read("docs/samples.json"));
 const rows = read("benchmark/puzzles.csv").toString().trim().split(/\r?\n/);
-const models = { tiny: 9684, base: 79388 };
+const models = { tiny: 9684, base: 79388, large: 994580 };
 const seeds = [17, 29, 41, 53, 71];
+const sampleSeeds = { tiny: [17, 53], base: [17], large: [71] };
 
 // Reuse a single instance to exercise state resets across grids and widths.
 const wasm = new WebAssembly.Module(read("docs/solver.wasm"));
@@ -78,12 +79,18 @@ test("malformed input invalidates the run", () => {
   }
 });
 
-test("all ten checkpoints solve benchmark puzzle 1", () => {
+test("all released checkpoints solve benchmark puzzle 1", () => {
   const { grid, solution } = puzzle(1);
-  assert.equal(Object.keys(manifest).length, 10);
+  assert.equal(Object.keys(manifest).length, Object.keys(models).length * seeds.length);
   for (const model of Object.keys(models)) {
     for (const seed of seeds) solve(load(model, seed), grid, solution, 64);
   }
+});
+
+test("Large 71 solves AI Escargot with the challenge givens", () => {
+  const challenges = read("benchmark/challenges.csv").toString().trim().split(/\r?\n/);
+  const [, grid, solution] = challenges.find(row => row.startsWith("AI Escargot,")).split(",");
+  assert.equal(solve(load("large", 71), grid, solution, 5120), 79);
 });
 
 // Reference trajectory from MLX, seed 17. Float reductions can differ in WASM.
@@ -98,6 +105,11 @@ const traces = {
     [0.4695821, 0.3236128, 0.2386122],
     [0.2229268, 0.6453692, 0.8290693],
     [0.1479246, 1.0550295, 1.0050175],
+  ],
+  large: [
+    [0.4703558, 0.3359866, 0.2285395],
+    [0.2224565, 0.6601441, 0.8197022],
+    [0.1472924, 1.0563813, 1.0013859],
   ],
 };
 
@@ -116,8 +128,8 @@ for (const model of Object.keys(models)) {
     assert.equal(steps, 8);
   });
 
-  for (const seed of model === "tiny" ? [17, 53] : [17]) {
-    test(`${model} solves all published samples on seed ${seed}`, (t) => {
+  for (const seed of sampleSeeds[model]) {
+    test(`${model} solves all ten benchmark samples on seed ${seed}`, (t) => {
       const bytes = load(model, seed);
       assert.equal(samples.length, 10);
       assert.equal(new Set(samples.map((s) => s.id)).size, samples.length);

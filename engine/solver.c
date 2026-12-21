@@ -7,8 +7,8 @@
 #include <wasm_simd128.h>
 
 enum {
-    CELLS = 81, SLOTS = CELLS * 9, MAX_W = 48, MAX_N = SLOTS * MAX_W,
-    TINY = 9684, BASE = 79388
+    CELLS = 81, SLOTS = CELLS * 9, LARGE_W = 192, MAX_W = LARGE_W, MAX_N = SLOTS * MAX_W,
+    TINY = 9684, BASE = 79388, LARGE = 994580
 };
 
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
     const float *scale, *bias;
 } Conv;
 
-static _Alignas(16) float file[BASE];
+static _Alignas(16) float file[LARGE];
 static int width;
 static Conv encoder[3], cell;
 static Linear drive, project;
@@ -30,13 +30,14 @@ static const float *feedback, *kernel, *keys, *values, *templates, *modulation;
 static float residual[CELLS * CELLS];
 
 static uint8_t clues[CELLS], digits[CELLS];
-static float gaps[CELLS], motion, total;
+static float gaps[CELLS], motion, variation[SLOTS], total[SLOTS];
 static float hidden[MAX_N], previous[MAX_N], memory[MAX_N];
 static float input_drive[MAX_N], initial[MAX_N];
 
 // Scratch, reused on each pass.
 static float joined[6 * MAX_N], x[MAX_N], proposal[MAX_N], next_memory[MAX_N];
 static float z[MAX_N], clean[MAX_N], target[MAX_N], attention[SLOTS];
+static float next_total[SLOTS];
 
 float *weights(void) { return file; }
 uint8_t *grid(void) { return clues; }
@@ -78,7 +79,7 @@ static int unpack(int size) {
         modulation = NULL;
         p = templates + CELLS * width;
     } else {
-        // Tiny stores one coefficient per orbit of cell pairs under board symmetries.
+        // Tiny and Large store one coefficient per orbit under board symmetries.
         for (int i = 0; i < CELLS; ++i) {
             for (int j = 0; j < CELLS; ++j) {
                 int r = distance(i / 9, j / 9), c = distance(i % 9, j % 9);
@@ -264,7 +265,7 @@ static float sigmoid(float a) { return 1 / (1 + expf(-a)); }
 
 // z is the normalized projection left by readout at the current pass.
 // The soft recall gate sees continuous embeddings only.
-static float recall(void) {
+static float recall(float *error) {
     int d = 9 * width;
     for (int i = 0; i < CELLS; ++i) {
         float *a = attention + i * 9;
@@ -291,19 +292,19 @@ static float recall(void) {
     }
     product(residual, clean, CELLS, target);
     float spatial = dot(target, target, CELLS * d);
-    float error = (local + spatial + drift) * 0.5f;
+    *error = (local + spatial + drift) * 0.5f;
     product(attention, values, 9, target);
-    return sigmoid(kernel[1] * (logf(kernel[0]) - logf(error + 1e-8f)));
+    return sigmoid(kernel[1] * (logf(kernel[0]) - logf(*error + 1e-8f)));
 }
 
 static int ready;
 
 int start(int bytes) {
     ready = 0;
-    if (bytes != TINY * 4 && bytes != BASE * 4) return -1;
+    if (bytes != TINY * 4 && bytes != BASE * 4 && bytes != LARGE * 4) return -1;
     for (int i = 0; i < CELLS; ++i) if (clues[i] > 9) return -2;
     for (int i = 0; i < bytes / 4; ++i) if (!isfinite(file[i])) return -3;
-    width = bytes == TINY * 4 ? 16 : 48;
+    width = bytes == TINY * 4 ? 16 : bytes == BASE * 4 ? 48 : LARGE_W;
     if (!unpack(bytes / 4)) return -3;
 
     const float *bias = file + 2 * width, *symbols = bias + width;
@@ -323,9 +324,43 @@ int start(int bytes) {
     center(hidden, initial, feedback[2]);
     memcpy(previous, hidden, SLOTS * width * sizeof(float));
     memset(memory, 0, SLOTS * width * sizeof(float));
-    motion = total = 0;
+    memset(total, 0, sizeof total);
+    memset(variation, 0, sizeof variation);
+    motion = 0;
     ready = readout();
     return ready ? 0 : -3;
+}
+
+// Tiny and Base broadcast a single accumulator. Large integrates motion at
+// each (cell, digit) slot and also receives the continuous recall residual.
+static float advance_activity(float error) {
+    float global = log1pf(1000 * motion);
+    if (width != LARGE_W) {
+        next_total[0] = total[0] + feedback[6] * global;
+        return next_total[0];
+    }
+    float activity = 0, residual_term = 0.25f * log1pf(error);
+    for (int s = 0; s < SLOTS; ++s) {
+        float local = log1pf(1000 * variation[s]);
+        next_total[s] = total[s] + feedback[6] * (0.5f * global + 0.5f * local + residual_term);
+        activity += next_total[s];
+    }
+    return activity / SLOTS;
+}
+
+static void measure_motion(void) {
+    if (width != LARGE_W) {
+        int n = SLOTS * width;
+        motion = squared_distance(proposal, hidden, n) / n;
+        return;
+    }
+    motion = 0;
+    for (int s = 0; s < SLOTS; ++s) {
+        int i = s * width;
+        variation[s] = squared_distance(proposal + i, hidden + i, width) / width;
+        motion += variation[s];
+    }
+    motion /= SLOTS;
 }
 
 // Return 1 on a bitwise repeat of the entire recurrent state, 0 while
@@ -335,41 +370,52 @@ int step(void) {
     ready = 0;
     int n = SLOTS * width;
     size_t bytes = n * sizeof(float);
+    int total_count = width == LARGE_W ? SLOTS : 1;
+    size_t total_bytes = total_count * sizeof(float);
     const float *f = feedback;
-    float phase = total + f[6] * log1pf(1000 * motion);
-    float engage = sigmoid(f[7] + phase);
-    float gain = 2 * sigmoid(f[4] + f[5] * (logf(motion + 1e-12f) + 6));
-    float drive_gain = 1;
-    if (modulation) {
-        float wave = engage * sinf(modulation[0] * phase);
-        gain *= 1 + modulation[1] * wave;
-        drive_gain += modulation[2] * wave;
-    }
+    float error;
+    float mix = recall(&error), keep = 1 - mix;
+    float activity = advance_activity(error);
+    float engage = sigmoid(f[7] + activity);
+    float gate = 2 * sigmoid(f[4] + f[5] * (logf(motion + 1e-12f) + 6));
+    float shared = modulation ? sinf(modulation[0] * activity) : 0;
     center(hidden, x, 1);
-    for (int i = 0; i < n; ++i) {
-        float m = tanhf(engage * (f[0] * x[i] + initial[i]) + f[1] * memory[i]);
-        next_memory[i] = m;
-        x[i] = hidden[i] + drive_gain * input_drive[i] + gain * (engage * f[3] * x[i] + m);
+    for (int s = 0; s < SLOTS; ++s) {
+        float gain = gate, drive_gain = 1;
+        if (modulation) {
+            float wave = shared;
+            if (width == LARGE_W)
+                wave = 0.5f * shared + 0.5f * sinf(modulation[0] * next_total[s]);
+            wave *= engage;
+            gain *= 1 + modulation[1] * wave;
+            drive_gain += modulation[2] * wave;
+        }
+        for (int i = s * width; i < (s + 1) * width; ++i) {
+            float m = tanhf(engage * (f[0] * x[i] + initial[i]) + f[1] * memory[i]);
+            next_memory[i] = m;
+            x[i] = hidden[i] + drive_gain * input_drive[i] + gain * (engage * f[3] * x[i] + m);
+        }
     }
     convolution(&cell, x, proposal);
-    float mix = recall(), keep = 1 - mix;
-    float next_total = keep * phase;
+    for (int s = 0; s < total_count; ++s) {
+        next_total[s] *= keep;
+        if (!isfinite(next_total[s])) return -1;
+    }
     for (int i = 0; i < n; ++i) {
         proposal[i] = keep * proposal[i] + mix * target[i];
         next_memory[i] *= keep;
         if (!isfinite(next_memory[i])) return -1;
     }
-    motion = squared_distance(proposal, hidden, n) / n;
-    if (!isfinite(motion) || !isfinite(next_total)) return -1;
-    // The accumulator is a scalar broadcast to every slot in the reference.
+    measure_motion();
+    if (!isfinite(motion)) return -1;
     int fixed = memcmp(hidden, proposal, bytes) == 0 &&
                 memcmp(hidden, previous, bytes) == 0 &&
                 memcmp(memory, next_memory, bytes) == 0 &&
-                memcmp(&total, &next_total, sizeof total) == 0;
+                memcmp(total, next_total, total_bytes) == 0;
     memcpy(previous, hidden, bytes);
     memcpy(hidden, proposal, bytes);
     memcpy(memory, next_memory, bytes);
-    total = next_total;
+    memcpy(total, next_total, total_bytes);
     ready = readout();
     return ready ? fixed : -1;
 }
