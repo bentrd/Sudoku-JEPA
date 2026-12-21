@@ -6,6 +6,8 @@ const model = () => document.querySelector('input[name="model"]:checked').value;
 const speed = () => Number(el("speed").value);
 const runText = el("run").querySelector("span");
 const seed = el("seed");
+const defaultSeeds = {tiny: "53", base: "17"};
+const advanced = el("advanced");
 const sample = el("sample");
 const scrub = el("scrub");
 const board = el("board");
@@ -302,8 +304,17 @@ el("next").onclick = () => {
 };
 scrub.oninput = () => seek(Number(scrub.value));
 el("play").onclick = replay;
+advanced.onclick = () => {
+  const settings = el("seed-settings");
+  settings.hidden = !settings.hidden;
+  advanced.setAttribute("aria-expanded", String(!settings.hidden));
+};
+function selectModel() {
+  seed.value = defaultSeeds[model()];
+  reset();
+}
 seed.onchange = reset;
-document.querySelectorAll('input[name="model"]').forEach(radio => radio.onchange = reset);
+document.querySelectorAll('input[name="model"]').forEach(radio => radio.onchange = selectModel);
 new ResizeObserver(draw).observe(canvas);
 
 function validate() {
@@ -420,7 +431,7 @@ function makeOption(id, label, grid) {
   return option;
 }
 
-reset();
+selectModel();
 fetch("samples.json").then(response => response.json()).then(samples => {
   const items = samples.map(p => makeOption(p.id, p.label, p.grid));
   el("puzzle-list").replaceChildren(...items);

@@ -88,7 +88,7 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
   padding: 5px 15px;
   transition: background-color .15s, color .15s;
 }
-.trigger::after {
+.trigger::after, #advanced::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -99,7 +99,7 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
 }
 .trigger:hover, .source:hover { background-color: var(--rule) }
 .trigger[aria-expanded=true] { background-color: var(--ink); color: var(--paper) }
-.trigger[aria-expanded=true]::after { transform: translateY(1px) rotate(225deg) }
+.trigger[aria-expanded=true]::after, #advanced[aria-expanded=true]::after { transform: translateY(1px) rotate(225deg) }
 .menu {
   position: absolute;
   z-index: 4;
@@ -200,10 +200,21 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
 .actions { gap: 8px }
 #error:not(:empty) { margin-top: 12px; font-size: .94rem; color: var(--error) }
 .controls { min-width: 0 }
-.settings { display: grid; grid-template-columns: 1fr 100px; gap: 16px }
-fieldset, legend { padding: 0; margin: 0; border: none; min-width: 0 }
-legend, label { font-size: .875rem; font-weight: 560 }
-.segmented, #seed { width: 100%; margin-top: 8px }
+.settings, label { font-size: .875rem; font-weight: 560 }
+#advanced {
+  font-size: .83rem;
+  font-weight: 430;
+  min-height: 36px;
+  padding: 0 2px;
+  margin-block: -7px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+}
+#advanced:is(:hover, [aria-expanded=true]) { color: var(--ink) }
+#seed-settings { margin-top: 12px }
+#seed { width: 100px }
+.segmented { margin-top: 8px }
 .segmented { display: flex; gap: 4px; background: color-mix(in oklch,var(--rule) 44%,var(--paper)); border-radius: 7px; padding: 3px }
 .segmented label { flex: 1; text-align: center; line-height: 38px; border-radius: 5px; font-size: .94rem; color: var(--muted) }
 .segmented label:has(:checked) { color: var(--accent); background: var(--active) }
@@ -250,7 +261,6 @@ output { color: var(--ink) }
   #detail { order: 3; margin-top: 12px }
   .figure { height: 72px }
   .playback { margin: 4px 0 0 }
-  .settings { grid-template-columns: 1fr 82px; gap: 10px }
   #speed { width: 136px }
 }
 @media (max-width: 470px) {

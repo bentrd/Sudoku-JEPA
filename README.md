@@ -21,6 +21,8 @@ Stored values include all float32 model weights, fitted memory, feedback paramet
 
 The [browser viewer](https://bentrd.github.io/Sudoku-JEPA/) runs a single model locally using WebAssembly SIMD. Choose a sample or enter a puzzle, then run at a selected rate or full speed. Pause, step or scrub through the recorded passes. Floating-point differences can change the trajectory and result relative to MLX.
 
+Selecting Tiny loads seed 53 and selecting Base loads seed 17. These defaults had the highest scores for each model on the benchmark above. **Advanced settings** lets you try any of the five training seeds.
+
 For MLX on Apple silicon with Python 3.12, run from the repository root in a virtual environment. Checkpoints live outside the Python package. Use `--checkpoints PATH` to point to a different checkpoint directory.
 
 ```sh

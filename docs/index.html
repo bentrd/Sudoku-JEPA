@@ -8,8 +8,8 @@
   <meta name="description" content="Run two recurrent Sudoku models in your browser. Inspect each pass, replay predictions, and compare the models on your own puzzle.">
   <title>Sudoku-JEPA</title>
   <link rel="icon" href="mark.svg?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <header>
@@ -71,19 +71,19 @@
       </section>
 
       <section class="controls" aria-label="Inference">
-        <div class="settings">
-          <fieldset>
-            <legend>Model</legend>
-            <div class="segmented">
-              <label><input type="radio" name="model" value="tiny">Tiny</label>
-              <label><input type="radio" name="model" value="base" checked>Base</label>
-            </div>
-          </fieldset>
-          <label for="seed">Seed
-            <select id="seed"><option>17</option><option>29</option><option>41</option><option>53</option><option>71</option></select>
-          </label>
+        <div class="row settings">
+          <span id="model-label">Model</span>
+          <button type="button" id="advanced" aria-expanded="false" aria-controls="seed-settings">Advanced settings</button>
+        </div>
+        <div class="segmented" role="radiogroup" aria-labelledby="model-label">
+          <label><input type="radio" name="model" value="tiny">Tiny</label>
+          <label><input type="radio" name="model" value="base" checked>Base</label>
         </div>
         <p id="spec" class="sub"></p>
+        <div class="row" id="seed-settings" hidden>
+          <label for="seed">Training seed</label>
+          <select id="seed"><option>17</option><option>29</option><option>41</option><option>53</option><option>71</option></select>
+        </div>
         <div class="row run-controls">
           <button type="button" class="primary" id="run" disabled>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3l11 7-11 7Z"/></svg>

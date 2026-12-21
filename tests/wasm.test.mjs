@@ -116,15 +116,17 @@ for (const model of Object.keys(models)) {
     assert.equal(steps, 8);
   });
 
-  test(`${model} solves all published samples on seed 17`, (t) => {
-    const bytes = load(model, 17);
-    assert.equal(samples.length, 10);
-    assert.equal(new Set(samples.map((s) => s.id)).size, samples.length);
-    for (const sample of samples) {
-      const { grid, solution } = puzzle(sample.id);
-      assert.equal(sample.grid, grid);
-      const steps = solve(bytes, grid, solution, 5120);
-      t.diagnostic(`${sample.label} (ID ${sample.id}) took ${steps} passes`);
-    }
-  });
+  for (const seed of model === "tiny" ? [17, 53] : [17]) {
+    test(`${model} solves all published samples on seed ${seed}`, (t) => {
+      const bytes = load(model, seed);
+      assert.equal(samples.length, 10);
+      assert.equal(new Set(samples.map((s) => s.id)).size, samples.length);
+      for (const sample of samples) {
+        const { grid, solution } = puzzle(sample.id);
+        assert.equal(sample.grid, grid);
+        const steps = solve(bytes, grid, solution, 5120);
+        t.diagnostic(`${sample.label} (ID ${sample.id}) took ${steps} passes`);
+      }
+    });
+  }
 }
