@@ -1,0 +1,12 @@
+experiment,model,seed,puzzles,correct_final,verified,stalled_on_singles,verified_among_stalled
+pilot,jepa_probe,17,1024,0,0,,
+pilot,supervised_probe,17,1024,242,82,,
+heads,one_head,17,1280,1209,1193,97,10
+heads,19_labeled_heads,17,1280,1211,1207,97,24
+heads,19_unlabeled_heads,17,1280,1208,1197,97,14
+width,5219_parameters,17,2048,1918,1911,175,38
+width,10231_parameters,17,2048,1922,1912,175,39
+width,99619_parameters,17,2048,1925,1916,175,43
+width,1000169_parameters,17,2048,1927,1915,175,42
+memory,feedback,17,2048,1923,1915,175,42
+memory,reset,17,2048,1921,1914,175,41

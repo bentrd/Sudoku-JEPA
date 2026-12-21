@@ -1,0 +1,16 @@
+seed,model,puzzles,fixed_by_256,correct_at_256,fixed_by_4096,correct_at_equality_by_4096
+17,unpooled,512,0,508,,
+17,pool_frozen,512,512,51,,
+17,pool_retrained,512,245,467,512,467
+29,unpooled,512,0,511,,
+29,pool_frozen,512,512,37,,
+29,pool_retrained,512,361,447,512,447
+41,unpooled,512,0,511,,
+41,pool_frozen,512,512,64,,
+41,pool_retrained,512,179,452,512,452
+53,unpooled,512,0,507,,
+53,pool_frozen,512,512,50,,
+53,pool_retrained,512,512,442,512,442
+71,unpooled,512,0,508,,
+71,pool_frozen,512,512,35,,
+71,pool_retrained,512,512,443,512,443

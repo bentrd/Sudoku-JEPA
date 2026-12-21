@@ -1,0 +1,36 @@
+{
+  "dev-challenge": {
+    "answers": 640,
+    "grids": 256,
+    "groups": 64
+  },
+  "dev-replication": {
+    "answers": 800,
+    "grids": 320,
+    "groups": 80
+  },
+  "dev_keys": 1512,
+  "difficult": {
+    "answers": 1280,
+    "grids": 512,
+    "groups": 128
+  },
+  "general": {
+    "answers": 1280,
+    "grids": 512,
+    "groups": 128
+  },
+  "heldout_keys": 1791,
+  "heldout_overlap": 0,
+  "old-difficult": {
+    "answers": 240,
+    "grids": 96,
+    "groups": 24
+  },
+  "old-main": {
+    "answers": 480,
+    "grids": 192,
+    "groups": 48
+  },
+  "training_keys": 8960
+}

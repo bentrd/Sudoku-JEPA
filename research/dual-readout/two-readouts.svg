@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 502" width="760" height="502" role="img" aria-labelledby="title description">
+  <title id="title">Two readings from the same state at pass 65</title>
+  <desc id="description">On seed 53, general puzzle 352, the ordinary and linear readings differ in four cells. Both grids are valid. Both readings persist through pass 107 and B first appears as ordinary output at 109.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .head { font-size: 19px; font-weight: 600; fill: #172f30; }
+    .sub { font-size: 16px; font-weight: 600; }
+    .digits { font-size: 18px; font-variant-numeric: tabular-nums; fill: #324249; text-anchor: middle; }
+    .label { font-size: 15px; fill: #435657; }
+  </style>
+  <rect width="760" height="502" rx="8" fill="#f7f9f8"/>
+  <g transform="translate(54 80)">
+    <text class="head" x="0" y="-25">Ordinary output</text>
+    <text class="sub" x="288" text-anchor="end" y="-25" fill="#126a5c">Solution A</text>
+    <rect width="288" height="288" fill="#ffffff"/>
+    <rect x="128" y="128" width="32" height="32" fill="#d9eee6"/>
+    <rect x="256" y="128" width="32" height="32" fill="#d9eee6"/>
+    <rect x="128" y="160" width="32" height="32" fill="#d9eee6"/>
+    <rect x="256" y="160" width="32" height="32" fill="#d9eee6"/>
+    <path d="M0 0v288M0 0h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M32 0v288M0 32h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M64 0v288M0 64h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M96 0v288M0 96h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M128 0v288M0 128h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M160 0v288M0 160h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M192 0v288M0 192h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M224 0v288M0 224h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M256 0v288M0 256h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M288 0v288M0 288h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <text class="digits" y="22"><tspan x="16">1</tspan><tspan x="48" font-weight="700">6</tspan><tspan x="80">2</tspan><tspan x="112">3</tspan><tspan x="144">4</tspan><tspan x="176">5</tspan><tspan x="208">8</tspan><tspan x="240">7</tspan><tspan x="272" font-weight="700">9</tspan></text>
+    <text class="digits" y="54"><tspan x="16">8</tspan><tspan x="48">9</tspan><tspan x="80" font-weight="700">3</tspan><tspan x="112">7</tspan><tspan x="144" font-weight="700">2</tspan><tspan x="176" font-weight="700">1</tspan><tspan x="208">6</tspan><tspan x="240" font-weight="700">4</tspan><tspan x="272" font-weight="700">5</tspan></text>
+    <text class="digits" y="86"><tspan x="16">4</tspan><tspan x="48" font-weight="700">7</tspan><tspan x="80" font-weight="700">5</tspan><tspan x="112">9</tspan><tspan x="144" font-weight="700">6</tspan><tspan x="176">8</tspan><tspan x="208">3</tspan><tspan x="240">1</tspan><tspan x="272">2</tspan></text>
+    <text class="digits" y="118"><tspan x="16" font-weight="700">2</tspan><tspan x="48">3</tspan><tspan x="80" font-weight="700">7</tspan><tspan x="112">5</tspan><tspan x="144">8</tspan><tspan x="176" font-weight="700">4</tspan><tspan x="208">1</tspan><tspan x="240" font-weight="700">9</tspan><tspan x="272">6</tspan></text>
+    <text class="digits" y="150"><tspan x="16">9</tspan><tspan x="48" font-weight="700">4</tspan><tspan x="80">1</tspan><tspan x="112" font-weight="700">6</tspan><tspan x="144" fill="#126a5c" font-weight="700">3</tspan><tspan x="176">2</tspan><tspan x="208" font-weight="700">5</tspan><tspan x="240" font-weight="700">8</tspan><tspan x="272" fill="#126a5c" font-weight="700">7</tspan></text>
+    <text class="digits" y="182"><tspan x="16">5</tspan><tspan x="48">8</tspan><tspan x="80">6</tspan><tspan x="112">1</tspan><tspan x="144" fill="#126a5c" font-weight="700">7</tspan><tspan x="176">9</tspan><tspan x="208" font-weight="700">4</tspan><tspan x="240" font-weight="700">2</tspan><tspan x="272" fill="#126a5c" font-weight="700">3</tspan></text>
+    <text class="digits" y="214"><tspan x="16">3</tspan><tspan x="48">1</tspan><tspan x="80">9</tspan><tspan x="112" font-weight="700">8</tspan><tspan x="144" font-weight="700">5</tspan><tspan x="176">7</tspan><tspan x="208">2</tspan><tspan x="240">6</tspan><tspan x="272">4</tspan></text>
+    <text class="digits" y="246"><tspan x="16">6</tspan><tspan x="48">2</tspan><tspan x="80">8</tspan><tspan x="112">4</tspan><tspan x="144" font-weight="700">9</tspan><tspan x="176">3</tspan><tspan x="208">7</tspan><tspan x="240">5</tspan><tspan x="272">1</tspan></text>
+    <text class="digits" y="278"><tspan x="16" font-weight="700">7</tspan><tspan x="48" font-weight="700">5</tspan><tspan x="80" font-weight="700">4</tspan><tspan x="112">2</tspan><tspan x="144">1</tspan><tspan x="176">6</tspan><tspan x="208" font-weight="700">9</tspan><tspan x="240" font-weight="700">3</tspan><tspan x="272" font-weight="700">8</tspan></text>
+  </g>
+  <g transform="translate(418 80)">
+    <text class="head" x="0" y="-25">Linear readout</text>
+    <text class="sub" x="288" text-anchor="end" y="-25" fill="#9c4216">Solution B</text>
+    <rect width="288" height="288" fill="#ffffff"/>
+    <rect x="128" y="128" width="32" height="32" fill="#fae3cf"/>
+    <rect x="256" y="128" width="32" height="32" fill="#fae3cf"/>
+    <rect x="128" y="160" width="32" height="32" fill="#fae3cf"/>
+    <rect x="256" y="160" width="32" height="32" fill="#fae3cf"/>
+    <path d="M0 0v288M0 0h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M32 0v288M0 32h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M64 0v288M0 64h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M96 0v288M0 96h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M128 0v288M0 128h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M160 0v288M0 160h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M192 0v288M0 192h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <path d="M224 0v288M0 224h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M256 0v288M0 256h288" fill="none" stroke="#d4dcd9" stroke-width="1"/>
+    <path d="M288 0v288M0 288h288" fill="none" stroke="#647673" stroke-width="1.6"/>
+    <text class="digits" y="22"><tspan x="16">1</tspan><tspan x="48" font-weight="700">6</tspan><tspan x="80">2</tspan><tspan x="112">3</tspan><tspan x="144">4</tspan><tspan x="176">5</tspan><tspan x="208">8</tspan><tspan x="240">7</tspan><tspan x="272" font-weight="700">9</tspan></text>
+    <text class="digits" y="54"><tspan x="16">8</tspan><tspan x="48">9</tspan><tspan x="80" font-weight="700">3</tspan><tspan x="112">7</tspan><tspan x="144" font-weight="700">2</tspan><tspan x="176" font-weight="700">1</tspan><tspan x="208">6</tspan><tspan x="240" font-weight="700">4</tspan><tspan x="272" font-weight="700">5</tspan></text>
+    <text class="digits" y="86"><tspan x="16">4</tspan><tspan x="48" font-weight="700">7</tspan><tspan x="80" font-weight="700">5</tspan><tspan x="112">9</tspan><tspan x="144" font-weight="700">6</tspan><tspan x="176">8</tspan><tspan x="208">3</tspan><tspan x="240">1</tspan><tspan x="272">2</tspan></text>
+    <text class="digits" y="118"><tspan x="16" font-weight="700">2</tspan><tspan x="48">3</tspan><tspan x="80" font-weight="700">7</tspan><tspan x="112">5</tspan><tspan x="144">8</tspan><tspan x="176" font-weight="700">4</tspan><tspan x="208">1</tspan><tspan x="240" font-weight="700">9</tspan><tspan x="272">6</tspan></text>
+    <text class="digits" y="150"><tspan x="16">9</tspan><tspan x="48" font-weight="700">4</tspan><tspan x="80">1</tspan><tspan x="112" font-weight="700">6</tspan><tspan x="144" fill="#9c4216" font-weight="700">7</tspan><tspan x="176">2</tspan><tspan x="208" font-weight="700">5</tspan><tspan x="240" font-weight="700">8</tspan><tspan x="272" fill="#9c4216" font-weight="700">3</tspan></text>
+    <text class="digits" y="182"><tspan x="16">5</tspan><tspan x="48">8</tspan><tspan x="80">6</tspan><tspan x="112">1</tspan><tspan x="144" fill="#9c4216" font-weight="700">3</tspan><tspan x="176">9</tspan><tspan x="208" font-weight="700">4</tspan><tspan x="240" font-weight="700">2</tspan><tspan x="272" fill="#9c4216" font-weight="700">7</tspan></text>
+    <text class="digits" y="214"><tspan x="16">3</tspan><tspan x="48">1</tspan><tspan x="80">9</tspan><tspan x="112" font-weight="700">8</tspan><tspan x="144" font-weight="700">5</tspan><tspan x="176">7</tspan><tspan x="208">2</tspan><tspan x="240">6</tspan><tspan x="272">4</tspan></text>
+    <text class="digits" y="246"><tspan x="16">6</tspan><tspan x="48">2</tspan><tspan x="80">8</tspan><tspan x="112">4</tspan><tspan x="144" font-weight="700">9</tspan><tspan x="176">3</tspan><tspan x="208">7</tspan><tspan x="240">5</tspan><tspan x="272">1</tspan></text>
+    <text class="digits" y="278"><tspan x="16" font-weight="700">7</tspan><tspan x="48" font-weight="700">5</tspan><tspan x="80" font-weight="700">4</tspan><tspan x="112">2</tspan><tspan x="144">1</tspan><tspan x="176">6</tspan><tspan x="208" font-weight="700">9</tspan><tspan x="240" font-weight="700">3</tspan><tspan x="272" font-weight="700">8</tspan></text>
+  </g>
+  <path d="M54 414H706" stroke="#9eafae" stroke-width="2"/>
+  <path d="M265 414H686" stroke="#126a5c" stroke-width="7"/>
+  <path d="M265 422H686" stroke="#b65b28" stroke-width="5"/>
+  <circle cx="54" cy="414" r="5" fill="#126a5c"/>
+  <circle cx="706" cy="414" r="5" fill="#b65b28"/>
+  <g class="label">
+    <text x="54" y="452">Pass 44</text>
+    <text x="54" y="474">A first appears</text>
+    <text x="464" y="452" text-anchor="middle">Passes 65–107</text>
+    <text x="464" y="474" text-anchor="middle">Both readouts stable</text>
+    <text x="706" y="452" text-anchor="end">Pass 109</text>
+    <text x="706" y="474" text-anchor="end">B first displayed</text>
+  </g>
+</svg>

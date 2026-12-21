@@ -1,0 +1,6 @@
+seed,puzzles,baseline_640,baseline_1280,baseline_2560,baseline_5120,feedback_5120,feedback_streak8_5120,feedback_fixed,feedback_recall_fixed,feedback_recall_correct,feedback_recall_latest
+17,300,298,298,298,299,300,300,0,300,300,821
+29,300,295,296,296,296,300,300,0,300,300,548
+41,300,299,300,300,300,298,300,0,300,300,748
+53,300,293,293,294,294,300,300,0,300,300,246
+71,300,293,295,296,296,300,300,0,300,300,366

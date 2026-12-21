@@ -1,0 +1,6 @@
+seed,trials_per_condition,direct_noisy_blank,direct_diagonal,feedback_blank,feedback_diagonal,masks,unique_after_top_removal,candidate_removals,unique_after_any_removal_count
+17,32,0,1,6,32,12,8,192,56
+29,32,0,0,15,32,12,9,192,69
+41,32,0,31,0,32,12,11,192,61
+53,32,0,0,0,32,12,12,192,61
+71,32,0,4,0,32,12,9,192,60

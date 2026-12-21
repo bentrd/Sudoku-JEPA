@@ -1,0 +1,82 @@
+[
+  {
+    "grids": "7e6ba037c6ba83d2bd163d0d837bcbbfe272feea3a331786737d3bbdaf01d776",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "a94b59afb7137532b91c3978c962fe2fd0287c5b4e485a8fa4685981258f699c",
+    "panel": "general",
+    "seed": 17
+  },
+  {
+    "grids": "4be1d6dc6f97abc2e0fb23567c454ed41c5cac1c4ce44f0843d9bb0b3067731f",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "a94b59afb7137532b91c3978c962fe2fd0287c5b4e485a8fa4685981258f699c",
+    "panel": "difficult",
+    "seed": 17
+  },
+  {
+    "grids": "7e6ba037c6ba83d2bd163d0d837bcbbfe272feea3a331786737d3bbdaf01d776",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "4dfffbca01d77465ee4b2e5c53f1a9968111dfa83619f5c3b897b738ab9faccc",
+    "panel": "general",
+    "seed": 29
+  },
+  {
+    "grids": "4be1d6dc6f97abc2e0fb23567c454ed41c5cac1c4ce44f0843d9bb0b3067731f",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "4dfffbca01d77465ee4b2e5c53f1a9968111dfa83619f5c3b897b738ab9faccc",
+    "panel": "difficult",
+    "seed": 29
+  },
+  {
+    "grids": "7e6ba037c6ba83d2bd163d0d837bcbbfe272feea3a331786737d3bbdaf01d776",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "615bad5b0e59a8578e82ad7c28833f037505d1e30bcfec65efd1cb4a4e53a509",
+    "panel": "general",
+    "seed": 41
+  },
+  {
+    "grids": "4be1d6dc6f97abc2e0fb23567c454ed41c5cac1c4ce44f0843d9bb0b3067731f",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "615bad5b0e59a8578e82ad7c28833f037505d1e30bcfec65efd1cb4a4e53a509",
+    "panel": "difficult",
+    "seed": 41
+  },
+  {
+    "grids": "7e6ba037c6ba83d2bd163d0d837bcbbfe272feea3a331786737d3bbdaf01d776",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "9476a2dd3883f60fb2fe5c9831412e70b2801805963cb37b05b6630b69940567",
+    "panel": "general",
+    "seed": 53
+  },
+  {
+    "grids": "4be1d6dc6f97abc2e0fb23567c454ed41c5cac1c4ce44f0843d9bb0b3067731f",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "9476a2dd3883f60fb2fe5c9831412e70b2801805963cb37b05b6630b69940567",
+    "panel": "difficult",
+    "seed": 53
+  },
+  {
+    "grids": "7e6ba037c6ba83d2bd163d0d837bcbbfe272feea3a331786737d3bbdaf01d776",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "069094613f0d298209b46aa3cc8ee5d7ac0014a8ad9800f9ed849e1249116e3a",
+    "panel": "general",
+    "seed": 71
+  },
+  {
+    "grids": "4be1d6dc6f97abc2e0fb23567c454ed41c5cac1c4ce44f0843d9bb0b3067731f",
+    "matching_digits": 21233664,
+    "matching_grids": 262144,
+    "model": "069094613f0d298209b46aa3cc8ee5d7ac0014a8ad9800f9ed849e1249116e3a",
+    "panel": "difficult",
+    "seed": 71
+  }
+]

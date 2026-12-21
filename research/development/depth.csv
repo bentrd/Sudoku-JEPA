@@ -1,0 +1,5 @@
+seed,training,updates,puzzles,exact_5,exact_12,exact_32,exact_64,exact_128
+17,baseline,4096,2048,815,1452,0,0,0
+17,variable,4096,2048,828,1752,2002,2025,2031
+29,baseline,4096,2048,819,450,4,3,3
+29,variable,4096,2048,794,1711,1969,1783,1833

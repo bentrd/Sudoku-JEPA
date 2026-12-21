@@ -1,0 +1,112 @@
+[
+  {
+    "seed": 17,
+    "puzzle": 361,
+    "weights": {
+      "student.safetensors": "ea5dc10ea34bf4d987a38b611be916976eb9af1b4afafb9f8efba35f899e91bc",
+      "teacher.safetensors": "e7d10432d1469b5d66d1a50dcbf892028ae9a3ff708046269aae376e33e50553"
+    },
+    "protocol": "1f29ec8cb6b3b5a7f7be5fee3ccfffc243d9074432bf041f1e5aee666e8dbf3e",
+    "source": "raw-orbit.npz",
+    "sha256": "0ce5aceaece675b0315e804e42fc6274b8a2b23d8a4c659c6f2a5b2906319f95",
+    "params": {
+      "mode": "delta",
+      "gain": 0.19,
+      "rate": 0.004,
+      "steps": 640
+    },
+    "verified": 640,
+    "max_motion_error": 0.0,
+    "max_alignment_error": 0.0,
+    "hidden_sha256": "247e9700539eda5a2231b2a34a2125f752fc6667a48b0ffdaf97b5a82ed0e823",
+    "observations_sha256": "18c4a0ace0646d66255b31cf4d2b3e1a8ca2f65b60a63ccb0a96aab9f76674b4"
+  },
+  {
+    "seed": 29,
+    "puzzle": 361,
+    "weights": {
+      "student.safetensors": "008ddf54296505c641ebdbb3f7fec1f40bb1c2abce18590d0c22e01e890ffe93",
+      "teacher.safetensors": "f9ca390c867b9a657575a2fb1adb3dfc3f19c4fbfce6f4a6212a036f73bd956c"
+    },
+    "protocol": "1f29ec8cb6b3b5a7f7be5fee3ccfffc243d9074432bf041f1e5aee666e8dbf3e",
+    "source": "raw-orbit.npz",
+    "sha256": "2d125ab3ff8e158b6180928052e5db445b394e637f8c465821a1a48c2052c271",
+    "params": {
+      "mode": "delta",
+      "gain": 0.19,
+      "rate": 0.004,
+      "steps": 640
+    },
+    "verified": 640,
+    "max_motion_error": 0.0,
+    "max_alignment_error": 0.0,
+    "hidden_sha256": "7668af8849348e962574a60ba8c4a8519506ced7370d8e5c5d955b455161e7c5",
+    "observations_sha256": "9777e965e101955b96a97944816ea4349fb17bd8b95f3160f0bfdf1c20c1f887"
+  },
+  {
+    "seed": 41,
+    "puzzle": 361,
+    "weights": {
+      "student.safetensors": "013cc56acf29c271acbec088d3f8dcd02480cd302968d50835e6f229fefae08f",
+      "teacher.safetensors": "c99154183080a31e8a50a0f4d22f017071e96f9f3859bb9e581e3a912d5f6f44"
+    },
+    "protocol": "1f29ec8cb6b3b5a7f7be5fee3ccfffc243d9074432bf041f1e5aee666e8dbf3e",
+    "source": "raw-orbit.npz",
+    "sha256": "a72bc04ff9b427f174e905069880ba40c02c05d9a6cdc35044d5c78f1de76243",
+    "params": {
+      "mode": "delta",
+      "gain": 0.19,
+      "rate": 0.004,
+      "steps": 640
+    },
+    "verified": 640,
+    "max_motion_error": 0.0,
+    "max_alignment_error": 0.0,
+    "hidden_sha256": "10972afcdca18533b272eb197e87ea3fcb9f93414042e272afd33f148a8de686",
+    "observations_sha256": "f5cfdac2f5b7a73c67a3b6b29c2d4c254f25dc6c3ca35889a98b0ac58bf9738c"
+  },
+  {
+    "seed": 53,
+    "puzzle": 361,
+    "weights": {
+      "student.safetensors": "453cce98d6877aa4d89c02d59a8856a8ebaa9b9dacd63aab1d86953a6d743cc9",
+      "teacher.safetensors": "4211792a05b85224a1860d32ddaf654b046ac548cce81209ee41846d551b1101"
+    },
+    "protocol": "1f29ec8cb6b3b5a7f7be5fee3ccfffc243d9074432bf041f1e5aee666e8dbf3e",
+    "source": "raw-orbit.npz",
+    "sha256": "770c83c4fc218d6184317b0b04326e7fe3b405a86176beda427e9ed5f9acbe2c",
+    "params": {
+      "mode": "delta",
+      "gain": 0.19,
+      "rate": 0.004,
+      "steps": 640
+    },
+    "verified": 640,
+    "max_motion_error": 0.0,
+    "max_alignment_error": 0.0,
+    "hidden_sha256": "1785731bf610113f38338ffbb5c03bd86913c78715af711c6ef37520130da987",
+    "observations_sha256": "3bf0e525a6822f2a6bf4232842f69b30fa42818053411e14a7b5da00e2265a71"
+  },
+  {
+    "seed": 71,
+    "puzzle": 361,
+    "weights": {
+      "student.safetensors": "7c98eb66899435cadb7e81e801ab03a0c0635c9d063240fa3d2aee1f6bbcedd4",
+      "teacher.safetensors": "1837fbe1c72b4474c736f678ef50d952f758ca5d47927a8a03125e092219f4e9"
+    },
+    "protocol": "1f29ec8cb6b3b5a7f7be5fee3ccfffc243d9074432bf041f1e5aee666e8dbf3e",
+    "source": "raw-orbit.npz",
+    "sha256": "2042ab7b1f4ce61121433099fbfd66c8fe60067f70126ec3301e71c7d15b138a",
+    "params": {
+      "mode": "delta",
+      "gain": 0.19,
+      "rate": 0.004,
+      "steps": 640
+    },
+    "verified": 640,
+    "max_motion_error": 0.0,
+    "max_alignment_error": 0.0,
+    "hidden_sha256": "54f03c0567b2c80a3ef963dd429990fe0658df982294877c6e410bdfcc9766af",
+    "observations_sha256": "bd169668c2c2006b255de919e74556e057d7f2108434c416a7c147bb5fa5d6dd"
+  }
+]

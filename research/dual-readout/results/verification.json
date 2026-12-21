@@ -1,0 +1,322 @@
+[
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 7,
+      "linear": 0,
+      "pair": 5,
+      "ratio": 7,
+      "scores": 9,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 22,
+      "linear": 18,
+      "pair": 28,
+      "ratio": 29,
+      "scores": 29,
+      "scrambled": 0
+    },
+    "max_q_error": 4.610008892402817e-07,
+    "n_first": 504,
+    "n_switch": 55,
+    "ordinary_digit_mismatches": 0,
+    "panel": "general",
+    "seed": 17
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 3,
+      "linear": 0,
+      "pair": 2,
+      "ratio": 4,
+      "scores": 5,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 14,
+      "linear": 7,
+      "pair": 17,
+      "ratio": 19,
+      "scores": 15,
+      "scrambled": 0
+    },
+    "max_q_error": 4.7576911788027587e-07,
+    "n_first": 506,
+    "n_switch": 39,
+    "ordinary_digit_mismatches": 0,
+    "panel": "difficult",
+    "seed": 17
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 4,
+      "linear": 0,
+      "pair": 13,
+      "ratio": 16,
+      "scores": 16,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 65,
+      "linear": 2,
+      "pair": 92,
+      "ratio": 100,
+      "scores": 99,
+      "scrambled": 0
+    },
+    "max_q_error": 4.039726684279543e-07,
+    "n_first": 503,
+    "n_switch": 341,
+    "ordinary_digit_mismatches": 0,
+    "panel": "general",
+    "seed": 29
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 3,
+      "linear": 0,
+      "pair": 5,
+      "ratio": 10,
+      "scores": 9,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 40,
+      "linear": 5,
+      "pair": 74,
+      "ratio": 76,
+      "scores": 76,
+      "scrambled": 0
+    },
+    "max_q_error": 4.3287085016441296e-07,
+    "n_first": 484,
+    "n_switch": 316,
+    "ordinary_digit_mismatches": 0,
+    "panel": "difficult",
+    "seed": 29
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 7,
+      "linear": 0,
+      "pair": 9,
+      "ratio": 13,
+      "scores": 15,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 71,
+      "linear": 38,
+      "pair": 90,
+      "ratio": 90,
+      "scores": 89,
+      "scrambled": 0
+    },
+    "max_q_error": 4.582101563732621e-07,
+    "n_first": 504,
+    "n_switch": 152,
+    "ordinary_digit_mismatches": 0,
+    "panel": "general",
+    "seed": 41
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 3,
+      "linear": 0,
+      "pair": 4,
+      "ratio": 10,
+      "scores": 10,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 51,
+      "linear": 23,
+      "pair": 62,
+      "ratio": 64,
+      "scores": 63,
+      "scrambled": 0
+    },
+    "max_q_error": 5.079022759035823e-07,
+    "n_first": 502,
+    "n_switch": 108,
+    "ordinary_digit_mismatches": 0,
+    "panel": "difficult",
+    "seed": 41
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 9,
+      "linear": 0,
+      "pair": 10,
+      "ratio": 9,
+      "scores": 8,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 43,
+      "linear": 29,
+      "pair": 58,
+      "ratio": 56,
+      "scores": 56,
+      "scrambled": 0
+    },
+    "max_q_error": 4.3443333985759836e-07,
+    "n_first": 489,
+    "n_switch": 102,
+    "ordinary_digit_mismatches": 0,
+    "panel": "general",
+    "seed": 53
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 3,
+      "linear": 0,
+      "pair": 2,
+      "ratio": 4,
+      "scores": 6,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 27,
+      "linear": 20,
+      "pair": 32,
+      "ratio": 33,
+      "scores": 32,
+      "scrambled": 0
+    },
+    "max_q_error": 4.035476353081435e-07,
+    "n_first": 489,
+    "n_switch": 80,
+    "ordinary_digit_mismatches": 0,
+    "panel": "difficult",
+    "seed": 53
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 2,
+      "linear": 0,
+      "pair": 2,
+      "ratio": 4,
+      "scores": 5,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 20,
+      "linear": 19,
+      "pair": 22,
+      "ratio": 24,
+      "scores": 24,
+      "scrambled": 0
+    },
+    "max_q_error": 3.8409367764113966e-07,
+    "n_first": 507,
+    "n_switch": 61,
+    "ordinary_digit_mismatches": 0,
+    "panel": "general",
+    "seed": 71
+  },
+  {
+    "digit_mismatches": {
+      "fixed": 0,
+      "linear": 0,
+      "pair": 0,
+      "ratio": 0,
+      "scores": 0,
+      "scrambled": 0
+    },
+    "exact_first": {
+      "fixed": 4,
+      "linear": 0,
+      "pair": 4,
+      "ratio": 4,
+      "scores": 6,
+      "scrambled": 0
+    },
+    "exact_last": {
+      "fixed": 16,
+      "linear": 14,
+      "pair": 22,
+      "ratio": 21,
+      "scores": 22,
+      "scrambled": 0
+    },
+    "max_q_error": 4.3488316570083896e-07,
+    "n_first": 501,
+    "n_switch": 54,
+    "ordinary_digit_mismatches": 0,
+    "panel": "difficult",
+    "seed": 71
+  }
+]

@@ -1,0 +1,5 @@
+model,seed,passes,puzzles,exact,blanks,correct_blanks,matched_cosine,unrelated_cosine,teacher_digit_cosine
+untrained,17,5,2048,0,98304,10865,-0.0012909,8.75e-05,0.9961006
+unrelated_targets,17,5,2048,0,98304,10416,0.9979815,0.9979831,0.9998952
+fixed_teacher,17,5,2048,808,98304,90323,0.9100432,-0.0002574,0.9961006
+ema_teacher,17,5,2048,815,98304,90387,0.9227026,-0.0002321,0.9959298
