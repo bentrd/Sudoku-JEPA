@@ -1,0 +1,28 @@
+{
+  "model": {
+    "activation": "gelu",
+    "boxes": true,
+    "cycles": 5,
+    "depth": 3,
+    "digits": true,
+    "residual": true,
+    "segments": true,
+    "split_lines": true,
+    "width": 48
+  },
+  "seed": 71,
+  "sha256": {
+    "student.safetensors": "e6bac19cc9272e5dde1063da52002415b97f5b240f4e2d80e856e11d6c479a11",
+    "templates.npy": "b00d75ecad8ed659edaacfaeb7c173530dfb72fec9171498ed52a2c145ca0d64"
+  },
+  "weights": [
+    -0.002769805956631899,
+    0.9770769476890564,
+    -0.0018443327862769365,
+    0.05285833403468132,
+    -0.17609909176826477,
+    0.4375179409980774,
+    0.15000000596046448,
+    -12.0
+  ]
+}

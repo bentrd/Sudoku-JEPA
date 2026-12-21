@@ -1,0 +1,10 @@
+{
+  "bank": "594021a150b80a41c08c8e9ea13a376b8239a767e106018124f911cbbb7aab28",
+  "params": {
+    "power": 16.0,
+    "scale": 0.25,
+    "sharpness": 32.0
+  },
+  "seed": 29,
+  "student": "802f1fef6f4c415dcbd7e29915518b6eccb2863ce19c50803a44c24117e89b35"
+}
