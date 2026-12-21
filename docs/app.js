@@ -112,18 +112,23 @@ function render() {
   const editing = Boolean(draft);
   const current = draft || frame.digits;
   const changed = revisions(cursor > 1 ? frames[cursor - 1].digits : null, current);
-  const bad = editing ? conflicts(current) : new Set();
+  const bad = conflicts(current);
+  let conflicting = 0;
   cells.forEach((cell, i) => {
     cell.readOnly = !editing;
     cell.tabIndex = editing && focusedCell === i ? 0 : -1;
     const value = String(current[i] || "");
     if (cell.value !== value) cell.value = value;
-    cell.classList.toggle("predicted", !editing && !givens[i] && cursor > 0);
+    const prediction = !editing && !givens[i] && cursor > 0;
+    const conflict = (editing || prediction) && bad.has(i);
+    if (conflict) conflicting++;
+    cell.classList.toggle("predicted", prediction);
     cell.classList.toggle("revised", !editing && changed.includes(i));
-    cell.classList.toggle("conflict", bad.has(i));
-    cell.setAttribute("aria-invalid", String(bad.has(i)));
-    cell.setAttribute("aria-description", editing ? "Edit given" : givens[i] ? "Given" :
-      !cursor ? "Blank" : changed.includes(i) ? "Revised prediction" : "Prediction");
+    cell.classList.toggle("conflict", conflict);
+    cell.setAttribute("aria-invalid", String(conflict));
+    const label = editing ? "Edit given" : givens[i] ? "Given" :
+      !cursor ? "Blank" : changed.includes(i) ? "Revised prediction" : "Prediction";
+    cell.setAttribute("aria-description", label + (conflict ? ", conflict" : ""));
   });
 
   el("spec").textContent = model() === "base"
@@ -154,8 +159,10 @@ function render() {
   else if (result) announce(result, result !== "Solved");
   else announce("Ready");
   let detail = "Each pass predicts all blank cells together.";
-  if (cursor === 1) detail = "First prediction for " + givens.filter(v => !v).length + " blank cells.";
-  else if (cursor > 1) detail = changed.length + (changed.length === 1 ? " digit changed" : " digits changed") + " since the previous pass.";
+  if (cursor) {
+    const changes = cursor === 1 ? "First prediction" : changed.length + (changed.length === 1 ? " revision" : " revisions");
+    detail = changes + " · " + conflicting + (conflicting === 1 ? " conflicting cell" : " conflicting cells");
+  }
   if (cursor === end() && !job && result === "Solved") detail = "Exact state repeat. The grid satisfies all Sudoku rules and givens.";
   if (cursor === end() && result === "Invalid grid") detail = "The state repeated, but the grid violates Sudoku rules.";
   if (cursor === end() && result === "Pass limit") detail = "No exact repeat by pass 5,120. The last prediction is shown.";

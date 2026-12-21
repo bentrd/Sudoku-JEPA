@@ -11,15 +11,19 @@
   font-display: swap;
 }
 :root {
-  --ink: oklch(25% .021 176);
-  --muted: oklch(44% .02 175);
-  --paper: oklch(98.8% .004 105);
-  --panel: oklch(99.9% .002 110);
-  --rule: oklch(84% .012 160);
-  --accent: oklch(41% .082 172);
-  --active: oklch(92.5% .035 167);
-  --revised: oklch(91% .092 80);
-  --error: oklch(46% .164 35);
+  color-scheme: dark;
+  --ink: oklch(94% .005 160);
+  --muted: oklch(74% .012 170);
+  --paper: oklch(18.9% .006 196);
+  --panel: oklch(22.8% .008 196);
+  --rule: oklch(35% .012 185);
+  --divider: oklch(61% .012 185);
+  --accent: oklch(81% .091 162);
+  --active: oklch(33% .04 165);
+  --correct-bg: oklch(28% .036 162);
+  --correct: oklch(87% .062 161);
+  --conflict-bg: oklch(30% .052 20);
+  --error: oklch(83% .079 23);
   font: 16px/1.5 "Public Sans", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -56,7 +60,7 @@ button, select, textarea {
 select {
   display: block;
   appearance: none;
-  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%23233532' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 13px center no-repeat;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='none' stroke='%23c8d6d3' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 13px center no-repeat;
   padding-right: 36px;
 }
 button, select, input[type="range"], .segmented label { cursor: pointer; touch-action: manipulation }
@@ -82,7 +86,7 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
   grid-template-rows: repeat(9, minmax(0, 1fr));
   aspect-ratio: 1;
   background: var(--panel);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--divider);
   container-type: inline-size;
 }
 .cell {
@@ -106,20 +110,20 @@ button.link { background: transparent; border: 0; padding: 0; color: var(--accen
   cursor: default;
   user-select: none;
 }
-.cell:nth-child(3n) { border-inline-end: 2px solid var(--ink) }
+.cell:nth-child(3n) { border-inline-end: 2px solid var(--divider) }
 .cell:nth-child(9n) { border-inline-end: 0 }
-.cell:nth-child(n+19):nth-child(-n+27), .cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--ink) }
+.cell:nth-child(n+19):nth-child(-n+27), .cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--divider) }
 .cell:nth-child(n+73) { border-bottom: 0 }
-.cell.predicted { color: var(--accent); font-weight: 380 }
-.cell.revised { background: var(--revised) }
+.cell.predicted { color: var(--correct); background-color: var(--correct-bg); font-weight: 380 }
+.cell.revised { background-image: radial-gradient(circle at 85% 15%, currentColor 1.8px, transparent 2.2px) }
 .cell:not(:read-only) { cursor: text; user-select: text }
 .cell:not(:read-only):focus { outline-offset: -3px; background: var(--active) }
-.cell.conflict { color: var(--error); background: oklch(94% .042 35) }
+.cell.conflict { color: var(--error); background-color: var(--conflict-bg); text-decoration: underline; text-underline-offset: .13em; text-decoration-thickness: 1px }
 .legend { justify-content: center; gap: 24px; padding-top: 16px; font-size: .85rem; color: var(--muted) }
 .legend span { gap: 5px }
-.legend b { width: 22px; text-align: center; color: var(--ink); font-size: 1rem }
-.legend span:nth-child(n+2) b { color: var(--accent); font-weight: 400 }
-.legend span:last-child b { background: var(--revised) }
+.legend b { width: 23px; text-align: center; color: var(--ink); background: var(--panel); font-size: 1rem; border-radius: 2px }
+.legend span:nth-child(n+2) b { color: var(--correct); font-weight: 400; background: var(--correct-bg) }
+.legend span:last-child b { color: var(--error); background: var(--conflict-bg); text-decoration: underline; text-underline-offset: .13em }
 #editor { display: grid; margin-top: 12px; gap: 10px }
 #editor textarea { width: 100%; padding: 8px; font-size: 1rem; overflow-wrap: anywhere; resize: vertical }
 .actions { gap: 8px }
@@ -131,7 +135,7 @@ legend, label { font-size: .875rem; font-weight: 560 }
 .segmented, #seed { width: 100%; margin-top: 8px }
 .segmented { display: flex; gap: 4px; background: color-mix(in oklch,var(--rule) 44%,var(--paper)); border-radius: 7px; padding: 3px }
 .segmented label { flex: 1; text-align: center; line-height: 38px; border-radius: 5px; font-size: .94rem; color: var(--muted) }
-.segmented label:has(:checked) { color: var(--accent); background: var(--panel); box-shadow: 0 1px 3px #162c251c }
+.segmented label:has(:checked) { color: var(--accent); background: var(--active) }
 .segmented label:has(:disabled) { cursor: default; opacity: .55 }
 .segmented input { position: absolute; opacity: 0; width: 1px; height: 1px }
 .sub, .measure { color: var(--muted); font-size: .875rem }

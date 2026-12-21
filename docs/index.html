@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111516">
   <meta name="description" content="Run two recurrent Sudoku models in your browser. Inspect each pass, replay predictions, and compare the models on your own puzzle.">
   <title>Sudoku-JEPA</title>
-  <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="icon" href="mark.svg?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <header>
     <div class="wrap mast">
-      <h1><img src="mark.svg" width="30" height="30" alt="">Sudoku-JEPA</h1>
+      <h1><img src="mark.svg?v=2" width="30" height="30" alt="">Sudoku-JEPA</h1>
       <nav aria-label="Project">
         <a href="#method">Method</a>
         <a href="https://github.com/bentrd/Sudoku-JEPA">GitHub <span aria-hidden="true">↗</span></a>
@@ -32,7 +34,7 @@
         </div>
         <div id="board" role="group" aria-label="Sudoku. Row first, then column."></div>
         <div class="legend" id="legend">
-          <span><b>3</b> Given</span><span><b>3</b> Prediction</span><span><b>3</b> Revised</span>
+          <span><b aria-hidden="true">3</b> Given</span><span><b aria-hidden="true">3</b> No conflict</span><span><b aria-hidden="true">3</b> Conflict</span>
         </div>
         <div id="editor" hidden>
           <label for="import">Paste 81 cells, using 0 or . for blanks</label>
@@ -107,7 +109,8 @@
     <section id="method" aria-labelledby="method-title">
       <h2 id="method-title">How to read a run</h2>
       <div class="notes">
-        <p>Each pass updates the whole board in latent space. The digits show its current prediction. A shaded cell changed since the previous pass. The trace plots the root mean square change in hidden activations.</p>
+        <p>Each pass predicts all blank cells together. Red marks a digit repeated in its row, column or box. Green means no current conflict. A green digit can still be wrong. Givens stay fixed.</p>
+        <p>A small dot marks a prediction that changed since the previous pass. The trace shows the root mean square change in hidden activations.</p>
         <p>The model stops at an exact repeat of the full recurrent state, confirmed by one more update, or after 5,120 passes. A separate check verifies Sudoku rules and givens. It does not test uniqueness.</p>
         <p>Inference runs locally in WebAssembly. Puzzles stay in this tab. The same weights can take different paths in the MLX reference implementation because floating-point operations differ.</p>
         <p><a href="https://github.com/bentrd/Sudoku-JEPA/tree/main/benchmark">Evaluation protocol ↗</a>
